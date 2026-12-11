@@ -10,6 +10,11 @@ import siteConfiguration from "./.figma/make/site.json";
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === "development";
+  export default defineConfig({
+    plugins: [react()],
+    // Replace 'your-repo-name' with your actual repo name (or omit if repo is username.github.io)
+    base: '/your-repo-name/',
+  })
 
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : "/",
@@ -694,7 +699,7 @@ function figmaLinkedPackageSourcemaps(): Plugin {
         const mapFile = path.resolve(path.dirname(file), url);
         return { map: JSON.parse(fs.readFileSync(mapFile, "utf8")), mapDir: path.dirname(mapFile) };
       }
-    } catch {}
+    } catch { }
     // Without a usable input map, map every line to itself.
     const mappings = code.split("\n").map((_, i) => (i ? "AACA" : "AAAA"));
     const map = {
@@ -754,7 +759,7 @@ function figmaPublicDirSync(): Plugin {
               seenFiles.add(full);
             }
           }
-        } catch {}
+        } catch { }
       }
       seedExisting(resolvedPublicDir);
 
@@ -805,7 +810,7 @@ function figmaPublicDirSync(): Plugin {
             }
             await sync;
           }
-        } catch {}
+        } catch { }
         next();
       });
     },
