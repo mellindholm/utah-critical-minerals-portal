@@ -23,7 +23,7 @@ import {
   X,
 } from "lucide-react";
 import { Link, NavLink, Outlet, createBrowserRouter, useLocation } from "react-router";
-import dnrLogo from "../assets/dnrlogo.png";
+import dnrLogo from "../assets/dnrLogo.png";
 
 const navItems = [
   { label: "Explore the Atlas", to: "/map" },
