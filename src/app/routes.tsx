@@ -26,6 +26,7 @@ import { Link, NavLink, Outlet, createBrowserRouter, useLocation, useParams } fr
 import mineralsData from "../data/minerals_v2.json";
 import dnrLogo from "../assets/utah-dnr-logo.png";
 import webmapScreenshot from "../assets/webmap-screenshot.png";
+import utahLandscape from "../assets/utah-landscape.png";
 
 const navItems = [
   { label: "Explore the Atlas", to: "/map" },
@@ -78,9 +79,7 @@ function SiteHeader() {
           <Link to="/" className="brand" onClick={() => setOpen(false)}>
             <UtahMark />
             <span>
-              {/* <strong>Utah Critical Minerals</strong> */}
               <strong style={{ fontSize: "2rem" }}>Utah Critical Minerals</strong>
-              {/* <small>Data, permitting, and partnerships driving Utah’s mine-to-market mineral pipeline</small> */}
             </span>
           </Link>
           <div className="header-actions">
@@ -191,7 +190,7 @@ function HomePage() {
       <section className="hero">
         <img
           // src="/images/utah-landscape.png"
-          src={`${import.meta.env.BASE_URL}images/utah-landscape.png`}
+          src={utahLandscape}
           alt="Layered red rock cliffs and desert basins in Utah"
         />
         <div className="hero-shade" />
@@ -768,7 +767,7 @@ function PeriodicTable() {
     <div className="ptable-wrap">
       <div className="ptable-header">
         <div>
-          <span className="eyebrow">Utah Geological Survey Status</span>
+          <span className="eyebrow">Utah Geological Survey</span>
           <h2>Critical Mineral Periodic Table</h2>
           <p>Select any colored critical mineral tile to view Utah production, occurrences, and supply-chain data.</p>
         </div>
