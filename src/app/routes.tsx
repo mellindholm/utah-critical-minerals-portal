@@ -1,0 +1,830 @@
+import { useState, useRef, useEffect } from "react";
+import {
+  ArrowRight,
+  BookOpen,
+  Building2,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  CircleDot,
+  Compass,
+  ExternalLink,
+  FlaskConical,
+  Gem,
+  Layers3,
+  Map as MapIcon,
+  MapPin,
+  Menu,
+  Mountain,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  X,
+} from "lucide-react";
+import { Link, NavLink, Outlet, createBrowserRouter, useLocation } from "react-router";
+import dnrLogo from "../assets/dnrlogo.png";
+
+const navItems = [
+  { label: "Explore the Atlas", to: "/map" },
+  { label: "Minerals", to: "/minerals" },
+  { label: "Geology & Research", to: "/research" },
+  { label: "Permitting", to: "/permitting" },
+  { label: "Business", to: "/business" },
+  { label: "Workforce", to: "/workforce" },
+];
+
+const minerals = [
+  { symbol: "Li", name: "Lithium", use: "Energy storage", color: "#c36b49" },
+  { symbol: "Mg", name: "Magnesium", use: "Lightweight alloys", color: "#849d76" },
+  { symbol: "Be", name: "Beryllium", use: "Aerospace systems", color: "#d19a4e" },
+  { symbol: "U", name: "Uranium", use: "Nuclear energy", color: "#7c8e65" },
+  { symbol: "V", name: "Vanadium", use: "Grid-scale batteries", color: "#89796d" },
+  { symbol: "Re", name: "Rare Earths", use: "Magnets & electronics", color: "#a4583f" },
+];
+
+function UtahMark() {
+  return (
+    <div
+      className="brand-mark"
+      style={{ width: "auto", height: "auto", background: "transparent", padding: 0 }}
+    >
+      <img
+        src={dnrLogo}
+        alt="Utah DNR Logo"
+        style={{ height: "50px", width: "auto", objectFit: "contain" }}
+      />
+    </div>
+  );
+}
+
+
+
+function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  return (
+    <>
+      <div className="state-bar">
+        <div className="shell flex items-center justify-between">
+          <span>Put something here</span>
+        </div>
+      </div>
+      <header className="site-header">
+        <div className="shell header-main">
+          <Link to="/" className="brand" onClick={() => setOpen(false)}>
+            <UtahMark />
+            <span>
+              <strong>Utah Critical Minerals</strong>
+              <small>Data, permitting, and partnerships driving Utah’s mine-to-market mineral pipeline</small>
+            </span>
+          </Link>
+          <div className="header-actions">
+            <button className="icon-button" aria-label="Search">
+              <Search size={20} />
+            </button>
+            <Link className="primary-button compact" to="/map">
+              Open the Atlas <ArrowRight size={16} />
+            </Link>
+            <button
+              className="menu-button"
+              aria-label="Toggle navigation"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+        <nav className={`main-nav ${open ? "open" : ""}`}>
+          <div className="shell nav-inner">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) => (isActive ? "active" : "")}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
+      </header>
+      {location.pathname !== "/" && (
+        <div className="breadcrumb">
+          <div className="shell">
+            <Link to="/">Home</Link>
+            <ChevronRight size={14} />
+            <span>{navItems.find((n) => n.to === location.pathname)?.label ?? "Resource"}</span>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer id="footer">
+      <div className="shell footer-grid">
+        <div>
+          <div className="brand footer-brand">
+            <UtahMark />
+            <span>
+              <strong>Utah Critical Minerals</strong>
+              <small>State of Utah</small>
+            </span>
+          </div>
+          <p>
+            A coordinated resource for mineral exploration, responsible development, research, and
+            investment in Utah.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <Link to="/map">Interactive Atlas</Link>
+          <Link to="/minerals">Critical minerals</Link>
+          <Link to="/research">Research</Link>
+        </div>
+        <div>
+          <h4>Develop</h4>
+          <Link to="/permitting">Permitting</Link>
+          <Link to="/business">Business incentives</Link>
+          <Link to="/workforce">Workforce</Link>
+        </div>
+        <div>
+          <h4>State partners</h4>
+          <a href="https://geology.utah.gov/">Utah Geological Survey</a>
+          <a href="https://governor.utah.gov/">Governor's Office of Economic Opportunity</a>
+          <a href="https://ogm.utah.gov/">Division of Oil, Gas and Mining</a>
+          <a href="https://energy.utah.gov/">Office of Energy Development</a>
+          <a href="https://sitla.utah.gov/">School and Institutional Trust Lands Administration</a>
+        </div>
+      </div>
+      <div className="shell footer-bottom">
+        <span>© 2025 State of Utah</span>
+        <span>Data shown in this prototype is illustrative.</span>
+      </div>
+    </footer>
+  );
+}
+
+function Root() {
+  return (
+    <div className="app">
+      <SiteHeader />
+      <main>
+        <Outlet />
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
+      <section className="hero">
+        <img
+          src="/images/utah-landscape.png"
+          alt="Layered red rock cliffs and desert basins in Utah"
+        />
+        <div className="hero-shade" />
+        <div className="shell hero-content">
+          <div className="eyebrow light">Opportunity is in our geology</div>
+          <h1>
+            Minerals that move
+            <br />
+            the world forward.
+          </h1>
+          <p>
+            Discover Utah's resources, research, and clear pathways for responsible critical mineral
+            development.
+          </p>
+          <div className="hero-actions">
+            <Link to="/map" className="primary-button light-button">
+              Explore Utah's Critical Mineral Atlas <ArrowRight size={18} />
+            </Link>
+            <Link to="/permitting" className="text-link light-link">
+              Start a project <ChevronRight size={17} />
+            </Link>
+          </div>
+        </div>
+        <div className="hero-stat">
+          <span>Utah produces</span>
+          <strong>10</strong>
+          <span>
+            federally designated
+            <br />
+            critical minerals
+          </span>
+        </div>
+      </section>
+
+      <section className="intro section">
+        <div className="shell intro-grid">
+          <div>
+            <div className="eyebrow">Why Utah</div>
+            <h2>
+              Grounded in resources.
+              <br />
+              Built for discovery.
+            </h2>
+          </div>
+          <div className="intro-copy">
+            <p>
+              From the beryllium and fluorspar belts of western Utah to the uranium and rare earth districts of the Colorado Plateau, our geology holds materials essential to energy, defense, and advanced manufacturing.
+            </p>
+            <Link to="/research" className="text-link">
+              Explore Utah geology <ArrowRight size={17} />
+            </Link>
+          </div>
+        </div>
+        <div className="shell stat-row">
+          <div>
+            <strong>10</strong>
+            <span>Minerals currently produced</span>
+          </div>
+          <div>
+            <strong>24</strong>
+            <span>Minerals currently processed</span>
+          </div>
+          <div>
+            <strong>50</strong>
+            <span>Minerals known to occur</span>
+          </div>
+          <div>
+            <strong>1st</strong>
+            <span>Nationally in beryllium production</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="map-feature section">
+        <div className="shell map-feature-grid">
+          <div className="mini-map">
+            <UtahMapGraphic compact />
+            <div className="map-float-card">
+              <Layers3 size={20} />
+              <span>
+                <strong>8 data layers</strong>Ownership, geology, mines & more
+              </span>
+            </div>
+          </div>
+          <div className="feature-copy">
+            <div className="eyebrow">Plan with confidence</div>
+            <h2>See the full picture.</h2>
+            <p>
+              Explore land ownership, mineral deposits, operating and historic mines, mining
+              districts, infrastructure, and restricted lands in one place.
+            </p>
+            <ul className="check-list">
+              <li>
+                <Check size={17} /> Compare overlapping data layers
+              </li>
+              <li>
+                <Check size={17} /> Identify ownership and land status
+              </li>
+              <li>
+                <Check size={17} /> Find nearby infrastructure and districts
+              </li>
+            </ul>
+            <Link to="/map" className="primary-button">
+              Launch interactive Critical Mineral Atlas <ArrowRight size={17} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="pathways section">
+        <div className="shell">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">Navigate your next step</div>
+              <h2>From prospect to production.</h2>
+            </div>
+            <p>Practical resources for every phase of critical mineral development.</p>
+          </div>
+          <div className="path-grid">
+            {[
+              {
+                icon: ShieldCheck,
+                n: "01",
+                title: "Permitting",
+                text: "Understand state and federal reviews, requirements, and agency contacts.",
+                to: "/permitting",
+              },
+              {
+                icon: Building2,
+                n: "02",
+                title: "Business & incentives",
+                text: "Explore tax credits, opportunity zones, financing, and site resources.",
+                to: "/business",
+              },
+              {
+                icon: Users,
+                n: "03",
+                title: "Workforce",
+                text: "Connect with Utah's skilled workforce, universities, and training programs.",
+                to: "/workforce",
+              },
+              {
+                icon: FlaskConical,
+                n: "04",
+                title: "Research",
+                text: "Meet the institutions advancing extraction, processing, and recovery.",
+                to: "/research",
+              },
+            ].map((item) => (
+              <Link to={item.to} className="path-card" key={item.title}>
+                <span className="card-number">{item.n}</span>
+                <item.icon size={27} />
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <ArrowRight size={18} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="minerals-section section">
+        <div className="shell">
+          <div className="section-heading">
+            <div>
+              <div className="eyebrow">Know the materials</div>
+              <h2>Critical to modern life.</h2>
+            </div>
+            <Link className="text-link" to="/minerals">
+              View all minerals <ArrowRight size={17} />
+            </Link>
+          </div>
+          <div className="mineral-grid">
+            {minerals.map((mineral) => (
+              <Link to="/minerals" className="mineral-card" key={mineral.name}>
+                <div className="mineral-symbol" style={{ background: mineral.color }}>
+                  {mineral.symbol}
+                </div>
+                <div>
+                  <h3>{mineral.name}</h3>
+                  <p>{mineral.use}</p>
+                </div>
+                <ChevronRight size={18} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div className="shell">
+          <div>
+            <span className="eyebrow light">Build in Utah</span>
+            <h2>Ready to explore what's possible?</h2>
+          </div>
+          <Link to="/map" className="primary-button light-button">
+            Start with the Atlas <ArrowRight size={17} />
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
+
+type MapLayer = {
+  id: string;
+  label: string;
+  color: string;
+  group: string;
+};
+
+const mapLayers: MapLayer[] = [
+  { id: "ownership", label: "Surface ownership", color: "#d4b068", group: "Land & access" },
+  { id: "restricted", label: "Restricted lands", color: "#658466", group: "Land & access" },
+  { id: "districts", label: "Mining districts", color: "#a8634d", group: "Mineral activity" },
+  { id: "active", label: "Operating mines", color: "#d4843f", group: "Mineral activity" },
+  { id: "historic", label: "Historic mine locations", color: "#5d5148", group: "Mineral activity" },
+  { id: "geology", label: "Geologic units", color: "#9b7864", group: "Geology" },
+];
+
+function UtahMapGraphic({
+  active = mapLayers.map((l) => l.id),
+  compact = false,
+}: {
+  active?: string[];
+  compact?: boolean;
+}) {
+  return (
+    <svg
+      className="utah-map"
+      viewBox="0 0 720 660"
+      role="img"
+      aria-label="Illustrative map of Utah mineral data"
+    >
+      <defs>
+        <clipPath id={compact ? "utahClipSmall" : "utahClip"}>
+          <path d="M186 64h267l12 80 68 7 16 399-346 31-17-517Z" />
+        </clipPath>
+        <pattern id="topo" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path
+            d="M-10 25 Q15 5 35 25 T80 25M-10 50 Q15 30 35 50 T80 50"
+            fill="none"
+            stroke="#7f8e82"
+            strokeOpacity=".18"
+            strokeWidth="1"
+          />
+        </pattern>
+      </defs>
+      <rect width="720" height="660" fill="#dce2dc" />
+      <g stroke="#b9c3bc" strokeWidth="1" opacity=".65">
+        <path d="M0 115h720M0 220h720M0 325h720M0 430h720M0 535h720" />
+        <path d="M110 0v660M235 0v660M360 0v660M485 0v660M610 0v660" />
+      </g>
+      <g clipPath={`url(#${compact ? "utahClipSmall" : "utahClip"})`}>
+        <rect x="150" y="50" width="430" height="550" fill="#efe8d7" />
+        {active.includes("ownership") && (
+          <g opacity=".72">
+            <path d="M190 65h145v170H188z" fill="#d7bf84" />
+            <path d="M335 65h123l35 165H335z" fill="#d9d1a7" />
+            <path d="M190 235h180v170H195z" fill="#c7d0af" />
+            <path d="M370 230h160v180H370z" fill="#e5c695" />
+            <path d="M200 405h155v175H200z" fill="#d4c7a5" />
+            <path d="M355 410h195v170H355z" fill="#ceb889" />
+          </g>
+        )}
+        {active.includes("geology") && (
+          <g opacity=".43" fill="none" stroke="#9a6758" strokeWidth="18">
+            <path d="M175 160Q300 240 490 160" />
+            <path d="M170 330Q360 240 555 350" />
+            <path d="M190 500Q340 420 550 505" />
+          </g>
+        )}
+        {active.includes("restricted") && (
+          <g fill="#608365" opacity=".75">
+            <path d="m405 208 43-34 37 28-18 48-52 5z" />
+            <path d="m260 425 57-36 36 30-16 61-68 8z" />
+            <path d="m450 438 65-15 20 48-38 52-52-35z" />
+          </g>
+        )}
+        {active.includes("districts") && (
+          <g fill="none" stroke="#a44f3c" strokeWidth="3" strokeDasharray="8 6">
+            <ellipse cx="276" cy="198" rx="52" ry="34" />
+            <ellipse cx="420" cy="343" rx="63" ry="45" />
+            <ellipse cx="318" cy="510" rx="48" ry="31" />
+          </g>
+        )}
+        <rect x="145" y="45" width="430" height="555" fill="url(#topo)" />
+      </g>
+      <path
+        d="M186 64h267l12 80 68 7 16 399-346 31-17-517Z"
+        fill="none"
+        stroke="#35463d"
+        strokeWidth="4"
+      />
+      <g fill="none" stroke="#bbc4bd" strokeWidth="4">
+        <path d="M212 271 520 260M354 71l8 500M203 424l332-35" />
+      </g>
+      {active.includes("historic") && (
+        <g fill="#554c46" opacity=".85">
+          {[
+            [260, 160],
+            [310, 285],
+            [443, 280],
+            [475, 400],
+            [280, 470],
+            [390, 520],
+            [230, 360],
+          ].map(([x, y]) => (
+            <circle key={`${x}${y}`} cx={x} cy={y} r="5" />
+          ))}
+        </g>
+      )}
+      {active.includes("active") && (
+        <g fill="#c96535" stroke="white" strokeWidth="3">
+          {[
+            [298, 215],
+            [408, 320],
+            [337, 455],
+            [469, 475],
+          ].map(([x, y]) => (
+            <circle key={`${x}${y}`} cx={x} cy={y} r="10" />
+          ))}
+        </g>
+      )}
+      <g fill="#3d4c43" fontFamily="Arial, sans-serif" fontSize="14" fontWeight="700">
+        <text x="214" y="127">
+          GREAT SALT LAKE
+        </text>
+        <text x="400" y="291">
+          UINTA BASIN
+        </text>
+        <text x="250" y="552">
+          COLORADO PLATEAU
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function MapPage() {
+  const [activeLayers, setActiveLayers] = useState(mapLayers.map((layer) => layer.id));
+  const [selected, setSelected] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(false);
+
+  const toggle = (id: string) =>
+    setActiveLayers((current) =>
+      current.includes(id) ? current.filter((x) => x !== id) : [...current, id],
+    );
+
+  const embedRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onFullScreenChange = () => {
+      setIsFullScreen(Boolean(document.fullscreenElement));
+    };
+
+    document.addEventListener('fullscreenchange', onFullScreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullScreenChange);
+  }, []);
+
+  const handleFullScreen = () => {
+    if (embedRef.current) {
+      if (!document.fullscreenElement) {
+        embedRef.current.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
+  };
+
+  return (
+    <div className="map-page">
+      <div className="map-toolbar">
+        <div>
+          <span className="eyebrow">Explore Utah's potential</span>
+          <h1>Critical minerals atlas</h1>
+        </div>
+        <div className="map-tools">
+          <button type="button" onClick={handleFullScreen}>
+            ⛶ Full screen
+          </button>
+          <button type="button">
+            <ExternalLink size={17} /> Data sources
+          </button>
+        </div>
+      </div>
+
+      <div ref={embedRef} className="experience-builder-embed">
+        {isFullScreen && (
+          <button
+            type="button"
+            onClick={handleFullScreen}
+            className="exit-fullscreen-btn"
+          >
+            ✕ Exit full screen
+          </button>
+        )}
+
+        <iframe
+          title="Utah Critical Minerals Atlas"
+          src="https://experience.arcgis.com/experience/a6bccb886e0145848f88808d49987701"
+          allowFullScreen
+          allow="geolocation; fullscreen"
+        />
+      </div>
+    </div>
+  );
+}
+
+const pageData: Record<
+  string,
+  {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    icon: typeof ShieldCheck;
+    items: { title: string; text: string }[];
+  }
+> = {
+  permitting: {
+    eyebrow: "A clear path forward",
+    title: "Permitting & regulatory guidance",
+    intro:
+      "Understand the agencies, reviews, and requirements that may apply to mineral exploration and development in Utah.",
+    icon: ShieldCheck,
+    items: [
+      {
+        title: "State permitting",
+        text: "Coordinate mining, water, air quality, and reclamation requirements with Utah agencies.",
+      },
+      {
+        title: "Federal permitting",
+        text: "Navigate NEPA, BLM, Forest Service, and other federal land management processes.",
+      },
+      {
+        title: "Exploration activities",
+        text: "Learn which notices, plans, and financial assurances may apply before field work begins.",
+      },
+    ],
+  },
+  business: {
+    eyebrow: "Invest in Utah",
+    title: "Business incentives & infrastructure",
+    intro:
+      "Connect your project to Utah's competitive tax structure, strategic locations, and expanding advanced industry ecosystem.",
+    icon: Building2,
+    items: [
+      {
+        title: "Tax credits & zones",
+        text: "Explore rural economic development incentives, opportunity zones, and targeted tax credits.",
+      },
+      {
+        title: "Project financing",
+        text: "Find state and regional financing programs for infrastructure and business expansion.",
+      },
+      {
+        title: "Sites & infrastructure",
+        text: "Evaluate rail, roads, power, water, and industrial sites near mineral resources.",
+      },
+    ],
+  },
+  workforce: {
+    eyebrow: "Talent for the work ahead",
+    title: "Workforce development",
+    intro:
+      "Build teams with support from Utah's universities, technical colleges, and industry-aligned training programs.",
+    icon: Users,
+    items: [
+      {
+        title: "Technical education",
+        text: "Partner with Utah's technical colleges on skilled trades and custom workforce training.",
+      },
+      {
+        title: "Higher education",
+        text: "Connect with engineering, geology, metallurgy, and data science programs across the state.",
+      },
+      {
+        title: "Employer resources",
+        text: "Access recruiting, apprenticeship, and training support for new and expanding operations.",
+      },
+    ],
+  },
+  research: {
+    eyebrow: "Science into solutions",
+    title: "Geology, data & research",
+    intro:
+      "Use Utah's deep geoscience record and research network to advance exploration, processing, and mineral recovery.",
+    icon: FlaskConical,
+    items: [
+      {
+        title: "Geologic information",
+        text: "Access maps, publications, samples, and datasets from the Utah Geological Survey.",
+      },
+      {
+        title: "University research",
+        text: "Discover work in direct lithium extraction, rare earth recovery, and mine waste valorization.",
+      },
+      {
+        title: "Core & sample libraries",
+        text: "Study decades of subsurface material, field records, and historic exploration data.",
+      },
+    ],
+  },
+};
+
+function ResourcePage({ type }: { type: keyof typeof pageData }) {
+  const data = pageData[type];
+  const Icon = data.icon;
+  return (
+    <>
+      <section className="page-hero">
+        <div className="shell">
+          <div>
+            <span className="eyebrow">{data.eyebrow}</span>
+            <h1>{data.title}</h1>
+            <p>{data.intro}</p>
+          </div>
+          <div className="page-hero-icon">
+            <Icon size={54} />
+          </div>
+        </div>
+      </section>
+      <section className="resource-body section">
+        <div className="shell">
+          <div className="resource-aside">
+            <span>In this section</span>
+            {data.items.map((item, i) => (
+              <a href={`#section-${i}`} key={item.title}>
+                {item.title}
+              </a>
+            ))}
+          </div>
+          <div className="resource-content">
+            {data.items.map((item, i) => (
+              <article id={`section-${i}`} key={item.title}>
+                <span>0{i + 1}</span>
+                <h2>{item.title}</h2>
+                <p>{item.text}</p>
+                <a href="#">
+                  Explore resources <ArrowRight size={16} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="contact-strip">
+        <div className="shell">
+          <div>
+            <h2>Not sure where to begin?</h2>
+            <p>Connect with a state resource specialist for project-specific guidance.</p>
+          </div>
+          <button className="primary-button">
+            Contact a specialist <ArrowRight size={16} />
+          </button>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function MineralsPage() {
+  return (
+    <>
+      <section className="page-hero minerals-hero">
+        <div className="shell">
+          <div>
+            <span className="eyebrow">Materials that matter</span>
+            <h1>Utah's critical minerals</h1>
+            <p>
+              Learn what these minerals are, where they occur, and why they matter to the nation.
+            </p>
+          </div>
+          <div className="page-hero-icon">
+            <Gem size={54} />
+          </div>
+        </div>
+      </section>
+      <section className="section mineral-library">
+        <div className="shell">
+          <div className="library-tools">
+            <div>
+              <Search size={18} />
+              <input placeholder="Search minerals or uses" />
+            </div>
+            <button>
+              All applications <ChevronDown size={16} />
+            </button>
+          </div>
+          <div className="mineral-detail-grid">
+            {minerals.map((mineral, i) => (
+              <article key={mineral.name}>
+                <div className="mineral-symbol large" style={{ background: mineral.color }}>
+                  {mineral.symbol}
+                </div>
+                <div className="mineral-index">0{i + 1}</div>
+                <h2>{mineral.name}</h2>
+                <p>{mineral.use}</p>
+                <span className="mineral-tag">{i % 2 ? "Produced in Utah" : "Utah potential"}</span>
+                <a href="#">
+                  Mineral profile <ArrowRight size={15} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function NotFound() {
+  return (
+    <div className="not-found">
+      <Mountain size={50} />
+      <h1>That trail ends here.</h1>
+      <p>We couldn't find the page you're looking for.</p>
+      <Link to="/" className="primary-button">
+        Return home
+      </Link>
+    </div>
+  );
+}
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: Root,
+    children: [
+      { index: true, Component: HomePage },
+      { path: "map", Component: MapPage },
+      { path: "permitting", element: <ResourcePage type="permitting" /> },
+      { path: "business", element: <ResourcePage type="business" /> },
+      { path: "workforce", element: <ResourcePage type="workforce" /> },
+      { path: "research", element: <ResourcePage type="research" /> },
+      { path: "minerals", Component: MineralsPage },
+      { path: "*", Component: NotFound },
+    ],
+  },
+]);
