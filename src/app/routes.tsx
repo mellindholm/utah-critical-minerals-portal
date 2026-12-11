@@ -22,8 +22,10 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { Link, NavLink, Outlet, createBrowserRouter, useLocation } from "react-router";
+import { Link, NavLink, Outlet, createBrowserRouter, useLocation, useParams } from "react-router";
+import mineralsData from "../data/minerals_v2.json";
 import dnrLogo from "../assets/utah-dnr-logo.png";
+import webmapScreenshot from "../assets/webmap-screenshot.png";
 
 const navItems = [
   { label: "Explore the Atlas", to: "/map" },
@@ -35,12 +37,12 @@ const navItems = [
 ];
 
 const minerals = [
-  { symbol: "Li", name: "Lithium", use: "Energy storage", color: "#c36b49" },
-  { symbol: "Mg", name: "Magnesium", use: "Lightweight alloys", color: "#849d76" },
-  { symbol: "Be", name: "Beryllium", use: "Aerospace systems", color: "#d19a4e" },
-  { symbol: "U", name: "Uranium", use: "Nuclear energy", color: "#7c8e65" },
-  { symbol: "V", name: "Vanadium", use: "Grid-scale batteries", color: "#89796d" },
-  { symbol: "Re", name: "Rare Earths", use: "Magnets & electronics", color: "#a4583f" },
+  { symbol: "Be", name: "Beryllium", use: "Aerospace & defense", color: "#A61C1C" },
+  { symbol: "Cu", name: "Copper", use: "Grid & electrification", color: "#A61C1C" },
+  { symbol: "U", name: "Uranium", use: "Nuclear energy", color: "#A61C1C" },
+  { symbol: "K*", name: "Potash", use: "Fertilizer & agriculture", color: "#A61C1C" },
+  { symbol: "Li", name: "Lithium", use: "Energy storage", color: "#F5821F" },
+  { symbol: "Re", name: "Rhenium", use: "Superalloys & jet engines", color: "#F5821F" },
 ];
 
 function UtahMark() {
@@ -76,8 +78,9 @@ function SiteHeader() {
           <Link to="/" className="brand" onClick={() => setOpen(false)}>
             <UtahMark />
             <span>
-              <strong>Utah Critical Minerals</strong>
-              <small>Data, permitting, and partnerships driving Utah’s mine-to-market mineral pipeline</small>
+              {/* <strong>Utah Critical Minerals</strong> */}
+              <strong style={{ fontSize: "2rem" }}>Utah Critical Minerals</strong>
+              {/* <small>Data, permitting, and partnerships driving Utah’s mine-to-market mineral pipeline</small> */}
             </span>
           </Link>
           <div className="header-actions">
@@ -187,7 +190,8 @@ function HomePage() {
     <>
       <section className="hero">
         <img
-          src="/images/utah-landscape.png"
+          // src="/images/utah-landscape.png"
+          src={`${import.meta.env.BASE_URL}images/utah-landscape.png`}
           alt="Layered red rock cliffs and desert basins in Utah"
         />
         <div className="hero-shade" />
@@ -237,7 +241,7 @@ function HomePage() {
               From the beryllium and fluorspar belts of western Utah to the uranium and rare earth districts of the Colorado Plateau, our geology holds materials essential to energy, defense, and advanced manufacturing.
             </p>
             <Link to="/research" className="text-link">
-              Explore Utah geology <ArrowRight size={17} />
+              Explore Geologic Data & Research <ArrowRight size={17} />
             </Link>
           </div>
         </div>
@@ -264,12 +268,9 @@ function HomePage() {
       <section className="map-feature section">
         <div className="shell map-feature-grid">
           <div className="mini-map">
-            <UtahMapGraphic compact />
+            <img src={webmapScreenshot} alt="Image of the Critical Mineral Atlas" className="webmap-screenshot" />
             <div className="map-float-card">
               <Layers3 size={20} />
-              <span>
-                <strong>8 data layers</strong>Ownership, geology, mines & more
-              </span>
             </div>
           </div>
           <div className="feature-copy">
@@ -362,7 +363,7 @@ function HomePage() {
           </div>
           <div className="mineral-grid">
             {minerals.map((mineral) => (
-              <Link to="/minerals" className="mineral-card" key={mineral.name}>
+              <Link to={`/minerals/${encodeURIComponent(mineral.symbol)}`} className="mineral-card" key={mineral.name}>
                 <div className="mineral-symbol" style={{ background: mineral.color }}>
                   {mineral.symbol}
                 </div>
@@ -748,7 +749,90 @@ function ResourcePage({ type }: { type: keyof typeof pageData }) {
     </>
   );
 }
+// Static (non-clickable) tiles: [atomicNumber, symbol, name, row, col, "gray" | "white"]
+// "gray" = No known potential; "white" = Not a critical mineral
+const INACTIVE_TILES: [number | string, string, string, number, number, "gray" | "white"][] = [
+  [1, "H", "Hydrogen", 1, 1, "white"], [2, "He", "Helium", 1, 18, "white"],
+  [7, "N", "Nitrogen", 2, 15, "white"], [8, "O", "Oxygen", 2, 16, "white"], [10, "Ne", "Neon", 2, 18, "white"],
+  [11, "Na", "Sodium", 3, 1, "white"], [15, "P", "Phosphorus", 3, 15, "white"], [16, "S", "Sulfur", 3, 16, "white"], [17, "Cl", "Chlorine", 3, 17, "white"], [18, "Ar", "Argon", 3, 18, "white"],
+  [19, "K", "Potassium", 4, 1, "white"], [20, "Ca", "Calcium", 4, 2, "white"], [22, "Ti", "Titanium", 4, 4, "gray"], [24, "Cr", "Chromium", 4, 6, "gray"], [26, "Fe", "Iron", 4, 8, "white"], [28, "Ni", "Nickel", 4, 10, "gray"], [34, "Se", "Selenium", 4, 16, "white"], [35, "Br", "Bromine", 4, 17, "white"], [36, "Kr", "Krypton", 4, 18, "white"],
+  [37, "Rb", "Rubidium", 5, 1, "gray"], [38, "Sr", "Strontium", 5, 2, "white"], [41, "Nb", "Niobium", 5, 5, "gray"], [42, "Mo", "Molybdenum", 5, 6, "white"], [43, "Tc", "Technetium", 5, 7, "white"], [44, "Ru", "Ruthenium", 5, 8, "gray"], [45, "Rh", "Rhodium", 5, 9, "gray"], [48, "Cd", "Cadmium", 5, 12, "white"], [52, "Te", "Tellurium", 5, 16, "white"], [53, "I", "Iodine", 5, 17, "white"], [54, "Xe", "Xenon", 5, 18, "white"],
+  [55, "Cs", "Cesium", 6, 1, "gray"], [56, "Ba", "Barium", 6, 2, "white"], [73, "Ta", "Tantalum", 6, 5, "gray"], [76, "Os", "Osmium", 6, 8, "gray"], [77, "Ir", "Iridium", 6, 9, "gray"], [79, "Au", "Gold", 6, 11, "white"], [80, "Hg", "Mercury", 6, 12, "white"], [81, "Tl", "Thallium", 6, 13, "white"], [84, "Po", "Polonium", 6, 16, "white"], [85, "At", "Astatine", 6, 17, "white"], [86, "Rn", "Radon", 6, 18, "white"],
+  [87, "Fr", "Francium", 7, 1, "white"], [88, "Ra", "Radium", 7, 2, "white"], ["89-103", "", "Actinides", 7, 3, "white"], [104, "Rf", "Rutherfordium", 7, 4, "white"], [105, "Db", "Dubnium", 7, 5, "white"], [106, "Sg", "Seaborgium", 7, 6, "white"], [107, "Bh", "Bohrium", 7, 7, "white"], [108, "Hs", "Hassium", 7, 8, "white"], [109, "Mt", "Meitnerium", 7, 9, "white"], [110, "Ds", "Darmstadtium", 7, 10, "white"], [111, "Rg", "Rg", 7, 11, "white"], [112, "Cn", "Cn", 7, 12, "white"], [113, "Nh", "Nihonium", 7, 13, "white"], [114, "Fl", "Flerovium", 7, 14, "white"], [115, "Mc", "Moscovium", 7, 15, "white"], [116, "Lv", "Livermorium", 7, 16, "white"], [117, "Ts", "Tennessine", 7, 17, "white"], [118, "Og", "Oganesson", 7, 18, "white"],
+  [61, "Pm", "Promethium", 8, 8, "white"],
+  [89, "Ac", "Actinium", 9, 4, "white"], [90, "Th", "Thorium", 9, 5, "white"], [91, "Pa", "Protactinium", 9, 6, "white"], [93, "Np", "Neptunium", 9, 8, "white"], [94, "Pu", "Plutonium", 9, 9, "white"], [95, "Am", "Americium", 9, 10, "white"], [96, "Cm", "Curium", 9, 11, "white"], [97, "Bk", "Berkelium", 9, 12, "white"], [98, "Cf", "Californium", 9, 13, "white"], [99, "Es", "Einsteinium", 9, 14, "white"], [100, "Fm", "Fermium", 9, 15, "white"], [101, "Md", "Mendelevium", 9, 16, "white"], [102, "No", "Nobelium", 9, 17, "white"], [103, "Lr", "Lawrencium", 9, 18, "white"]
+];
 
+function PeriodicTable() {
+  return (
+    <div className="ptable-wrap">
+      <div className="ptable-header">
+        <div>
+          <span className="eyebrow">Utah Geological Survey Status</span>
+          <h2>Critical Mineral Periodic Table</h2>
+          <p>Select any colored critical mineral tile to view Utah production, occurrences, and supply-chain data.</p>
+        </div>
+        <div className="ptable-legend">
+          {mineralsData.statusLegend.map((item) => (
+            <span key={item.tier} className="ptable-legend-item">
+              <i style={{ background: item.color }} /> {item.label}
+            </span>
+          ))}
+          <span className="ptable-legend-item">
+            <i style={{ background: "#bdbdbd" }} /> No known potential
+          </span>
+          <span className="ptable-legend-item">
+            <i style={{ background: "#ffffff", border: "1px solid #999" }} /> Not a critical mineral
+          </span>
+        </div>
+      </div>
+
+      <div className="ptable-scroll">
+        <div className="ptable-grid" role="region" aria-label="Utah Critical Minerals Periodic Table">
+          {mineralsData.elements.map((el) => {
+            const isLightText = el.statusTier === "mined_processed";
+            const isCarbonSplit = el.symbol === "C*";
+            return (
+              <Link
+                key={el.symbol}
+                to={`/minerals/${encodeURIComponent(el.symbol)}`}
+                className={`ptable-cell is-active ${isCarbonSplit ? "is-split-carbon" : ""}`}
+                style={{
+                  gridRow: el.gridRow,
+                  gridColumn: el.gridCol,
+                  backgroundColor: isCarbonSplit ? undefined : el.color,
+                  color: isLightText ? "#ffffff" : "#18241e",
+                }}
+                title={`${el.name} (${el.symbol}) — ${el.statusLabel}`}
+              >
+                <span className="ptable-num">{el.atomicNumber}</span>
+                <strong className="ptable-sym">{el.symbol}</strong>
+                <span className="ptable-name">{el.name}</span>
+              </Link>
+            );
+          })}
+
+          {INACTIVE_TILES.map(([num, sym, name, row, col, tone]) => (
+            <div
+              key={`${row}-${col}-${sym}`}
+              className={`ptable-cell is-inactive is-${tone}`}
+              style={{ gridRow: row, gridColumn: col }}
+              aria-hidden="true"
+            >
+              <span className="ptable-num">{num}</span>
+              <strong className="ptable-sym">{sym}</strong>
+              <span className="ptable-name">{name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p className="ptable-footnote">
+        * Asterisked tiles represent mineral commodities: C* = Graphite (no known potential) / Metallurgical Coal (past production), F* = Fluorspar, P* = Phosphate, K* = Potash, Ba* = Barite.
+      </p>
+    </div>
+  );
+}
 function MineralsPage() {
   return (
     <>
@@ -768,6 +852,7 @@ function MineralsPage() {
       </section>
       <section className="section mineral-library">
         <div className="shell">
+          <PeriodicTable />
           <div className="library-tools">
             <div>
               <Search size={18} />
@@ -787,11 +872,60 @@ function MineralsPage() {
                 <h2>{mineral.name}</h2>
                 <p>{mineral.use}</p>
                 <span className="mineral-tag">{i % 2 ? "Produced in Utah" : "Utah potential"}</span>
-                <a href="#">
+                <Link to={`/minerals/${encodeURIComponent(mineral.symbol)}`}>
                   Mineral profile <ArrowRight size={15} />
-                </a>
+                </Link>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function MineralDetailPage() {
+  const { symbol } = useParams();
+  const decoded = symbol ? decodeURIComponent(symbol) : "";
+  const el = mineralsData.elements.find(
+    (item) => item.symbol.toLowerCase() === decoded.toLowerCase()
+  );
+
+  if (!el) return <NotFound />;
+
+  return (
+    <>
+      <section className="page-hero minerals-hero">
+        <div className="shell">
+          <div>
+            <Link to="/minerals" className="text-link" style={{ marginBottom: "18px" }}>
+              ← Back to Periodic Table
+            </Link>
+            <span className="eyebrow">{el.statusLabel}</span>
+            <h1>{el.name} ({el.symbol})</h1>
+            <p>{el.summary}</p>
+          </div>
+          <div
+            className="mineral-symbol large"
+            style={{ background: el.color, color: el.statusTier === "mined_processed" ? "#fff" : "#18241e" }}
+          >
+            {el.symbol}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <div className="stat-row" style={{ marginTop: 0, borderTop: 0, paddingTop: 0 }}>
+            <div><strong>{el.atomicNumber}</strong><span>Atomic Number</span></div>
+            <div><strong>{el.usImportReliance}</strong><span>U.S. Net Import Reliance</span></div>
+            <div><strong>{el.topGlobalProducer}</strong><span>Top Global Producer</span></div>
+            <div><strong>{el.utahLocations}</strong><span>Notable Utah Locations</span></div>
+          </div>
+          <div style={{ marginTop: "48px" }}>
+            <Link to="/map" className="primary-button">
+              Explore {el.name} on the Atlas Map <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
       </section>
@@ -824,6 +958,7 @@ export const router = createBrowserRouter([
       { path: "workforce", element: <ResourcePage type="workforce" /> },
       { path: "research", element: <ResourcePage type="research" /> },
       { path: "minerals", Component: MineralsPage },
+      { path: "minerals/:symbol", Component: MineralDetailPage },
       { path: "*", Component: NotFound },
     ],
   },
