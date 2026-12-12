@@ -949,6 +949,24 @@ function PeriodicTable() {
   );
 }
 function MineralsPage() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedTier, setSelectedTier] = useState("all");
+  const q = searchQuery.trim().toLowerCase();
+
+  const filteredMinerals = mineralsData.elements.filter((el) => {
+    const matchesTier = selectedTier === "all" || el.statusTier === selectedTier;
+    if (!matchesTier) return false;
+    if (!q) return true;
+
+    return (
+      el.name.toLowerCase().includes(q) ||
+      el.symbol.toLowerCase().includes(q) ||
+      (el.utahLocations ?? "").toLowerCase().includes(q) ||
+      (el.summary ?? "").toLowerCase().includes(q) ||
+      (el.commodityNote ?? "").toLowerCase().includes(q)
+    );
+  });
+
   return (
     <>
       <section className="page-hero minerals-hero">
@@ -965,34 +983,64 @@ function MineralsPage() {
           </div>
         </div>
       </section>
+
       <section className="section mineral-library">
         <div className="shell">
           <PeriodicTable />
+
           <div className="library-tools">
             <div>
               <Search size={18} />
-              <input placeholder="Search minerals or uses" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search all 50 minerals, Utah locations, or uses"
+              />
             </div>
-            <button>
-              All applications <ChevronDown size={16} />
-            </button>
+
+            <select
+              aria-label="Filter by Utah mineral status"
+              value={selectedTier}
+              onChange={(e) => setSelectedTier(e.target.value)}
+            >
+              <option value="all">All status tiers ({mineralsData.elements.length})</option>
+              {mineralsData.statusLegend.map((tier) => (
+                <option key={tier.tier} value={tier.tier}>
+                  {tier.label}
+                </option>
+              ))}
+            </select>
           </div>
-          <div className="mineral-detail-grid">
-            {minerals.map((mineral, i) => (
-              <article key={mineral.name}>
-                <div className="mineral-symbol large" style={{ background: mineral.color }}>
-                  {mineral.symbol}
-                </div>
-                <div className="mineral-index">0{i + 1}</div>
-                <h2>{mineral.name}</h2>
-                <p>{mineral.use}</p>
-                <span className="mineral-tag">{i % 2 ? "Produced in Utah" : "Utah potential"}</span>
-                <Link to={`/minerals/${encodeURIComponent(mineral.symbol)}`}>
-                  Mineral profile <ArrowRight size={15} />
-                </Link>
-              </article>
-            ))}
-          </div>
+
+          {filteredMinerals.length > 0 ? (
+            <div className="mineral-detail-grid">
+              {filteredMinerals.map((el, i) => (
+                <article key={el.symbol}>
+                  <div
+                    className="mineral-symbol large"
+                    style={{
+                      background: el.color,
+                      color: el.statusTier === "mined_processed" ? "#fff" : "#18241e",
+                    }}
+                  >
+                    {el.symbol}
+                  </div>
+                  <div className="mineral-index">{String(i + 1).padStart(2, "0")}</div>
+                  <h2>{el.name}</h2>
+                  <p>{el.summary}</p>
+                  <span className="mineral-tag">{el.statusLabel}</span>
+                  <Link to={`/minerals/${encodeURIComponent(el.symbol)}`}>
+                    Mineral profile <ArrowRight size={15} />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p style={{ color: "#64726a", fontSize: "14px" }}>
+              No critical minerals match "{searchQuery}".
+            </p>
+          )}
         </div>
       </section>
     </>
