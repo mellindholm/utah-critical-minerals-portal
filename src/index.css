@@ -1116,19 +1116,35 @@ footer {
 }
 
 .experience-builder-embed {
-  position: relative;
-  width: 100%;
+  /* position: relative;
+  width: 80%;
   height: 750px;
   clear: both;
   overflow: hidden;
+} */
+  display: flex;
+  justify-content: center;
+  /* Centers the iframe horizontally */
+  width: 100%;
+  height: calc(100vh - 64px);
+  /* Fills the viewport minus your header height */
 }
 
 .experience-builder-embed iframe {
-  position: relative;
+  /* position: relative;
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
+} */
+  width: 95%;
+  max-width: 1400px;
+  /* Optional: caps width so horizontal centering is visible */
+  height: 99%;
+  /* Fills the entire height of .map-container */
+  /* border: none; */
+  border: 2px solid #000000;
+  box-sizing: border-box;
 }
 
 .experience-builder-embed:fullscreen {
