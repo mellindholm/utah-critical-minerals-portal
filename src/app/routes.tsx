@@ -31,7 +31,7 @@ import utahLandscape from "../assets/utah-landscape.png";
 const navItems = [
   { label: "Home", to: "/" },
   { label: "Explore the Atlas", to: "/map" },
-  { label: "Minerals", to: "/minerals" },
+  { label: "The Minerals", to: "/minerals" },
   { label: "Geology & Research", to: "/research" },
   { label: "Permitting", to: "/permitting" },
   { label: "Business", to: "/business" },
@@ -332,9 +332,11 @@ function HomePage() {
           </div>
         </div>
         <div className="hero-stat">
-          <span>Utah produces</span>
-          <strong>10</strong>
+          <span>Utah has</span>
+          <strong>50</strong>
           <span>
+            of the 60
+            <br />
             federally designated
             <br />
             critical minerals
@@ -995,7 +997,7 @@ function MineralsPage() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search all 50 minerals, Utah locations, or uses"
+                placeholder="Search all 50 minerals, their Utah locations, or uses"
               />
             </div>
 
