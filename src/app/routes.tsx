@@ -22,13 +22,14 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { Link, NavLink, Outlet, createBrowserRouter, useLocation, useParams } from "react-router";
+import { Link, NavLink, Outlet, createBrowserRouter, useParams } from "react-router";
 import mineralsData from "../data/minerals_v2.json";
 import dnrLogo from "../assets/utah-dnr-logo.png";
 import webmapScreenshot from "../assets/webmap-screenshot.png";
 import utahLandscape from "../assets/utah-landscape.png";
 
 const navItems = [
+  { label: "Home", to: "/" },
   { label: "Explore the Atlas", to: "/map" },
   { label: "Minerals", to: "/minerals" },
   { label: "Geology & Research", to: "/research" },
@@ -65,7 +66,6 @@ function UtahMark() {
 
 function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
 
   return (
     <>
@@ -104,6 +104,7 @@ function SiteHeader() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === "/"}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
@@ -113,7 +114,7 @@ function SiteHeader() {
           </div>
         </nav>
       </header>
-      {location.pathname !== "/" && (
+      {/* {location.pathname !== "/" && (
         <div className="breadcrumb">
           <div className="shell">
             <Link to="/">Home</Link>
@@ -121,7 +122,7 @@ function SiteHeader() {
             <span>{navItems.find((n) => n.to === location.pathname)?.label ?? "Resource"}</span>
           </div>
         </div>
-      )}
+      )} */}
     </>
   );
 }

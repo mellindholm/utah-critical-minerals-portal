@@ -235,25 +235,6 @@
   right: 0;
 }
 
-.breadcrumb {
-  background: #eeece5;
-  border-bottom: 1px solid #d8d7ce;
-}
-
-.breadcrumb .shell {
-  height: 39px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  color: #68766f;
-}
-
-.breadcrumb a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .section {
   padding: 100px 0;
 }
