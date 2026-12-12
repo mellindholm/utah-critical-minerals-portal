@@ -451,12 +451,24 @@ h2 {
   align-items: center;
 }
 
-.mini-map {
+/* .mini-map {
   height: 540px;
   position: relative;
   border: 10px solid #f7f5ef;
   box-shadow: 0 20px 60px rgba(35, 52, 44, 0.15);
   overflow: hidden;
+} */
+
+.mini-map {
+  position: relative;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.webmap-screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .mini-map .utah-map {
