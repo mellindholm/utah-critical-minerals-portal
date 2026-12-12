@@ -349,9 +349,9 @@ function HomePage() {
           <div>
             <div className="eyebrow">Why Utah</div>
             <h2>
-              Grounded in resources.
+              Rich in resources.
               <br />
-              Built for discovery.
+              Ready for business.
             </h2>
           </div>
           <div className="intro-copy">
