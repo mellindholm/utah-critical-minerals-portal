@@ -395,22 +395,22 @@ function HomePage() {
             <div className="eyebrow">Plan with confidence</div>
             <h2>See the full picture.</h2>
             <p>
-              Explore land ownership, mineral deposits, operating and historic mines, mining
-              districts, infrastructure, and restricted lands in one place.
+              Explore mining districts, operating and historic mines, technical reports, existing
+              infrastructure, watershed boundaries, restricted lands, and more in one place.
             </p>
             <ul className="check-list">
               <li>
-                <Check size={17} /> Compare overlapping data layers
+                <Check size={17} /> Overlay mineral occurrences with environmental constraints
               </li>
               <li>
-                <Check size={17} /> Identify ownership and land status
+                <Check size={17} /> Identify surface and mineral ownership
               </li>
               <li>
-                <Check size={17} /> Find nearby infrastructure and districts
+                <Check size={17} /> Find nearby infrastructure
               </li>
             </ul>
             <Link to="/map" className="primary-button">
-              Launch interactive Critical Mineral Atlas <ArrowRight size={17} />
+              Launch Interactive Critical Mineral Atlas <ArrowRight size={17} />
             </Link>
           </div>
         </div>
@@ -496,7 +496,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="cta-band">
+      {/* <section className="cta-band">
         <div className="shell">
           <div>
             <span className="eyebrow light">Build in Utah</span>
@@ -506,7 +506,7 @@ function HomePage() {
             Start with the Atlas <ArrowRight size={17} />
           </Link>
         </div>
-      </section>
+      </section> */}
     </>
   );
 }
@@ -887,7 +887,7 @@ function PeriodicTable() {
         <div>
           <span className="eyebrow">Utah Geological Survey</span>
           <h2>Critical Mineral Periodic Table</h2>
-          <p>Select any colored critical mineral tile to view Utah production, occurrences, and supply-chain data.</p>
+          <p>Select any colored critical mineral tile to view information on the mineral, including its uses and where it occurs and/or is produced in Utah.</p>
         </div>
         <div className="ptable-legend">
           {mineralsData.statusLegend.map((item) => (
