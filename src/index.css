@@ -1093,7 +1093,7 @@ footer {
 }
 
 .map-page {
-  background: #e7ebe7;
+  background: var(--paper);
 }
 
 .experience-builder-embed {
@@ -1171,6 +1171,7 @@ footer {
 }
 
 .map-toolbar {
+  background: #e5e9e2;
   border-bottom: 1px solid #cdd4ce;
 }
 
@@ -1205,6 +1206,28 @@ footer {
   gap: 8px;
   font-size: 11px;
   font-weight: 600;
+}
+
+.map-tools button {
+  background: #f7f6f2;
+  border: 1px solid #ccd1cc;
+  /* color: var(--white); */
+  border: 0;
+  height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: 0.2s ease;
+}
+
+.map-tools button:hover {
+  background: #994228;
+  color: var(--white);
+  transform: translateY(-1px);
 }
 
 .map-workspace {

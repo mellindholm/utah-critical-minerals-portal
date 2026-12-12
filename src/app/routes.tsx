@@ -8,12 +8,12 @@ import {
   ChevronRight,
   CircleDot,
   Compass,
-  ExternalLink,
   FlaskConical,
   Gem,
   Layers3,
   Map as MapIcon,
   MapPin,
+  Maximize2,
   Menu,
   Mountain,
   Search,
@@ -565,14 +565,11 @@ function MapPage() {
         <div className="shell">
           <div>
             <span className="eyebrow">Explore Utah's potential</span>
-            <h1>Critical minerals atlas</h1>
+            <h1>Utah Critical Minerals Atlas</h1>
           </div>
           <div className="map-tools">
             <button type="button" onClick={handleFullScreen}>
-              ⛶ Full screen
-            </button>
-            <button type="button">
-              <ExternalLink size={17} /> Data sources
+              <Maximize2 size={20} />  Full screen
             </button>
           </div>
         </div>
