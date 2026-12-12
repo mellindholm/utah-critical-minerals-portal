@@ -1124,6 +1124,9 @@ footer {
 } */
   display: flex;
   justify-content: center;
+  /* Centers horizontally */
+  align-items: center;
+  /* Centers vertically */
   /* Centers the iframe horizontally */
   width: 100%;
   height: calc(100vh - 64px);
@@ -1137,13 +1140,13 @@ footer {
   height: 100%;
   border: 0;
 } */
-  width: 95%;
+  width: 98%;
   max-width: 1400px;
   /* Optional: caps width so horizontal centering is visible */
-  height: 99%;
+  height: 97%;
   /* Fills the entire height of .map-container */
   /* border: none; */
-  border: 2px solid #000000;
+  border: 1px solid var(--line);
   box-sizing: border-box;
 }
 
