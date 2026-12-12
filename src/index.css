@@ -114,6 +114,94 @@
   justify-content: space-between;
 }
 
+.search-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 20px 40px rgba(20, 40, 32, 0.14);
+  padding: 22px 0;
+  z-index: 40;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid var(--forest);
+  padding: 8px 2px;
+}
+
+.search-input-row input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.search-results {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  transition: 0.15s ease;
+}
+
+.search-result-item:hover {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.search-result-item strong {
+  display: block;
+  font-size: 14px;
+}
+
+.search-result-item small {
+  display: block;
+  font-size: 11px;
+  color: #64726a;
+  margin-top: 2px;
+}
+
+.search-badge {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  font: 700 13px "Libre Franklin", sans-serif;
+}
+
+.search-badge.page-badge {
+  background: #e5e9e2;
+  color: var(--forest);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.search-empty {
+  padding: 14px 4px;
+  font-size: 13px;
+  color: #64726a;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;

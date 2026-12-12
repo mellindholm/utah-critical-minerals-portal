@@ -66,6 +66,43 @@ function UtahMark() {
 
 function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSearchOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const q = query.trim().toLowerCase();
+
+  const mineralMatches = q
+    ? mineralsData.elements
+      .filter(
+        (el) =>
+          el.name.toLowerCase().includes(q) ||
+          el.symbol.toLowerCase().includes(q) ||
+          (el.utahLocations ?? "").toLowerCase().includes(q) ||
+          (el.summary ?? "").toLowerCase().includes(q)
+      )
+      .slice(0, 6)
+    : [];
+
+  const resourceMatches = q
+    ? (Object.entries(pageData) as [keyof typeof pageData, (typeof pageData)[keyof typeof pageData]][]).filter(
+      ([, data]) =>
+        data.title.toLowerCase().includes(q) ||
+        data.intro.toLowerCase().includes(q) ||
+        data.items.some(
+          (item) =>
+            item.title.toLowerCase().includes(q) ||
+            item.text.toLowerCase().includes(q)
+        )
+    )
+    : [];
 
   return (
     <>
@@ -83,8 +120,17 @@ function SiteHeader() {
             </span>
           </Link>
           <div className="header-actions">
-            <button className="icon-button" aria-label="Search">
-              <Search size={20} />
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Search"
+              aria-expanded={searchOpen}
+              onClick={() => {
+                setSearchOpen((prev) => !prev);
+                setOpen(false);
+              }}
+            >
+              {searchOpen ? <X size={20} /> : <Search size={20} />}
             </button>
             <Link className="primary-button compact" to="/map">
               Open the Atlas <ArrowRight size={16} />
@@ -113,6 +159,76 @@ function SiteHeader() {
             ))}
           </div>
         </nav>
+        {searchOpen && (
+          <div className="search-panel">
+            <div className="shell">
+              <div className="search-input-row">
+                <Search size={18} />
+                <input
+                  type="search"
+                  autoFocus
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search this site (to search for a location on the map, use the Search tool in the Atlas)"
+                />
+              </div>
+
+              {q && (
+                <div className="search-results">
+                  {mineralMatches.map((el) => (
+                    <Link
+                      key={el.symbol}
+                      to={`/minerals/${encodeURIComponent(el.symbol)}`}
+                      className="search-result-item"
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setQuery("");
+                      }}
+                    >
+                      <span
+                        className="search-badge"
+                        style={{
+                          background: el.color,
+                          color: el.statusTier === "mined_processed" ? "#fff" : "#18241e",
+                        }}
+                      >
+                        {el.symbol}
+                      </span>
+                      <div>
+                        <strong>{el.name}</strong>
+                        <small>{el.statusLabel} · {el.utahLocations}</small>
+                      </div>
+                      <ArrowRight size={15} />
+                    </Link>
+                  ))}
+
+                  {resourceMatches.map(([key, data]) => (
+                    <Link
+                      key={key}
+                      to={`/${key}`}
+                      className="search-result-item"
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setQuery("");
+                      }}
+                    >
+                      <span className="search-badge page-badge">{data.eyebrow}</span>
+                      <div>
+                        <strong>{data.title}</strong>
+                        <small>{data.intro}</small>
+                      </div>
+                      <ArrowRight size={15} />
+                    </Link>
+                  ))}
+
+                  {mineralMatches.length === 0 && resourceMatches.length === 0 && (
+                    <p className="search-empty">No matching minerals or guides found for "{query}".</p>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </header>
       {/* {location.pathname !== "/" && (
         <div className="breadcrumb">
