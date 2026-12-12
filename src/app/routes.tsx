@@ -561,17 +561,19 @@ function MapPage() {
   return (
     <div className="map-page">
       <div className="map-toolbar">
-        <div>
-          <span className="eyebrow">Explore Utah's potential</span>
-          <h1>Critical minerals atlas</h1>
-        </div>
-        <div className="map-tools">
-          <button type="button" onClick={handleFullScreen}>
-            ⛶ Full screen
-          </button>
-          <button type="button">
-            <ExternalLink size={17} /> Data sources
-          </button>
+        <div className="shell">
+          <div>
+            <span className="eyebrow">Explore Utah's potential</span>
+            <h1>Critical minerals atlas</h1>
+          </div>
+          <div className="map-tools">
+            <button type="button" onClick={handleFullScreen}>
+              ⛶ Full screen
+            </button>
+            <button type="button">
+              <ExternalLink size={17} /> Data sources
+            </button>
+          </div>
         </div>
       </div>
 

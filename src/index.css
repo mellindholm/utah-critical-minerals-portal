@@ -1190,12 +1190,14 @@ footer {
 }
 
 .map-toolbar {
+  border-bottom: 1px solid #cdd4ce;
+}
+
+.map-toolbar .shell {
   height: 97px;
-  padding: 0 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #cdd4ce;
 }
 
 .map-toolbar .eyebrow {
