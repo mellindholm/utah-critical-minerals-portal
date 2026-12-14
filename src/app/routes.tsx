@@ -279,7 +279,7 @@ function SiteFooter() {
           <a href="https://geology.utah.gov/">Utah Geological Survey</a>
           <a href="https://energy.utah.gov/">Office of Energy Development</a>
           <a href="https://governor.utah.gov/">Governor's Office of Economic Opportunity</a>
-          <a href="https://sitla.utah.gov/">School and Institutional Trust Lands Administration</a>
+          <a href="https://trustlands.utah.gov/">Utah Trust Lands Administration</a>
         </div>
       </div>
       <div className="shell footer-bottom">

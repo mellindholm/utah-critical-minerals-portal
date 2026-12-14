@@ -1308,6 +1308,13 @@ footer {
   transform: translateY(-1px);
 }
 
+.state-bar .shell,
+.site-header .shell,
+.breadcrumb .shell,
+footer .shell {
+  width: min(1800px, 95%);
+}
+
 @media (max-width: 900px) {
   .shell {
     width: min(100% - 32px, 760px);
