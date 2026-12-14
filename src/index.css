@@ -1197,8 +1197,9 @@ footer {
   width: 98%;
   max-width: 1800px;
   height: 97%;
-  border: 1px solid var(--line);
+  border: 2px solid black;
   box-sizing: border-box;
+  display: block;
 }
 
 .experience-builder-embed:fullscreen {
