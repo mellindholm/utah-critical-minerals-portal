@@ -1312,7 +1312,7 @@ footer {
 .site-header .shell,
 .breadcrumb .shell,
 footer .shell {
-  width: min(1800px, 95%);
+  width: min(1800px, 98%);
 }
 
 @media (max-width: 900px) {
