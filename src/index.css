@@ -1405,8 +1405,11 @@ footer .shell {
     grid-template-columns: 1.6fr 1fr 1fr;
   }
 
-  .footer-grid>div:last-child {
-    grid-column: 1 / -1;
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) auto auto auto;
+    justify-content: space-between;
+    gap: 50px;
   }
 
   .map-workspace {
