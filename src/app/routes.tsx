@@ -680,18 +680,19 @@ function MapPage() {
   return (
     <div className="map-page">
       <div className="map-toolbar">
-        <div className="shell">
+        <div className="map-toolbar-inner">
           <div>
             <span className="eyebrow">Explore Utah's potential</span>
             <h1>Utah Critical Minerals Atlas</h1>
           </div>
           <div className="map-tools">
             <button type="button" onClick={handleFullScreen}>
-              <Maximize2 size={20} />  Full screen
+              <Maximize2 size={20} /> Full screen
             </button>
           </div>
         </div>
       </div>
+
 
       <div ref={embedRef} className="experience-builder-embed">
         {isFullScreen && (
