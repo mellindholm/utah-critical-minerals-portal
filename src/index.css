@@ -1405,11 +1405,9 @@ footer .shell {
     grid-template-columns: 1.6fr 1fr 1fr;
   }
 
-  .footer-grid {
-    display: grid;
-    grid-template-columns: minmax(260px, 380px) auto auto auto;
-    justify-content: space-between;
-    gap: 50px;
+  .footer-grid>div:last-child {
+    grid-column: 1 / -1;
+    text-align: left;
   }
 
   .map-workspace {
@@ -1545,6 +1543,7 @@ footer .shell {
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
   }
 
   .footer-grid>div:first-child,
@@ -1626,5 +1625,30 @@ footer .shell {
 
   .map-canvas {
     height: 100%;
+  }
+}
+
+@media (min-width: 901px) {
+
+  .state-bar .shell,
+  .site-header .shell,
+  .breadcrumb .shell {
+    width: min(1800px, 98%);
+  }
+
+  footer .shell {
+    width: min(1800px, 96%);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) auto auto auto;
+    justify-content: space-between;
+    gap: 50px;
+  }
+
+  .footer-grid>div:last-child {
+    grid-column: auto;
+    text-align: left;
   }
 }
