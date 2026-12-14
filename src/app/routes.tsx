@@ -274,10 +274,11 @@ function SiteFooter() {
         </div>
         <div>
           <h4>State partners</h4>
-          <a href="https://geology.utah.gov/">Utah Geological Survey</a>
-          <a href="https://governor.utah.gov/">Governor's Office of Economic Opportunity</a>
+          <a href="https://gis.utah.gov/">Utah Geospatial Resource Center</a>
           <a href="https://ogm.utah.gov/">Division of Oil, Gas and Mining</a>
+          <a href="https://geology.utah.gov/">Utah Geological Survey</a>
           <a href="https://energy.utah.gov/">Office of Energy Development</a>
+          <a href="https://governor.utah.gov/">Governor's Office of Economic Opportunity</a>
           <a href="https://sitla.utah.gov/">School and Institutional Trust Lands Administration</a>
         </div>
       </div>
