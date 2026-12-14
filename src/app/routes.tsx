@@ -687,7 +687,7 @@ function MapPage() {
           </div>
           <div className="map-tools">
             <button type="button" onClick={handleFullScreen}>
-              <Maximize2 size={20} /> Full screen
+              <Maximize2 size={16} /> Full screen
             </button>
           </div>
         </div>
