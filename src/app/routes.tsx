@@ -320,7 +320,7 @@ function HomePage() {
             the world forward.
           </h1>
           <p>
-            Discover Utah's resources, research, and clear pathways for responsible critical mineral
+            Discover Utah's resources and clear pathways for responsible critical mineral
             development.
           </p>
           <div className="hero-actions">
