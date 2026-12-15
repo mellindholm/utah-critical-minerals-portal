@@ -26,7 +26,7 @@ import { Link, NavLink, Outlet, createBrowserRouter, useParams } from "react-rou
 import mineralsData from "../data/minerals_v2.json";
 import dnrLogo from "../assets/utah-dnr-logo.png";
 import webmapScreenshot from "../assets/webmap-screenshot.png";
-import utahLandscape from "../assets/bingham-hexagon.png";
+import utahLandscape from "../assets/pexels-matt-arellano-1239978561-23022549.jpg";
 
 const navItems = [
   { label: "Home", to: "/" },
