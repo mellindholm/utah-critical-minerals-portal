@@ -1336,25 +1336,26 @@ footer {
 
 .storymap-banner {
   display: grid;
-  grid-template-columns: 120px 1fr auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 18px;
   padding: 10px 28px;
-  background: #f6f3ed;
-  color: var(--ink);
-  border-top: 1px solid #dfb089;
-  border-bottom: 1px solid #dfb089;
+  background: var(--rust);
+  color: #ffffff;
+  border-top: 1px solid #994228;
+  border-bottom: 1px solid #994228;
   transition: background 0.2s ease;
 }
 
 .storymap-banner:hover {
-  background: #d48360;
+  background: #994228;
 }
 
 .storymap-banner-img {
-  width: 120px;
-  height: 56px;
-  object-fit: cover;
+  width: auto;
+  height: 68px;
+  max-width: 150px;
+  object-fit: contain;
   display: block;
   border: 0;
 }
@@ -1368,19 +1369,14 @@ footer {
 .storymap-banner-copy .eyebrow,
 .storymap-banner-copy .eyebrow.light {
   margin: 0;
-  color: #8c3b21;
+  color: #ffffff;
+  opacity: 0.9;
 }
 
-.storymap-banner-copy strong {
-  font-size: 15px;
-  line-height: 1.25;
-  color: var(--forest);
-}
-
-.storymap-banner-copy small {
-  color: #3f4d46;
-  font-size: 12px;
-  line-height: 1.35;
+.storymap-banner-copy strong,
+.storymap-banner-copy small,
+.storymap-banner-cta {
+  color: #ffffff;
 }
 
 .storymap-banner-cta {
@@ -1389,8 +1385,14 @@ footer {
   gap: 8px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--forest);
+  color: #ffffff;
   white-space: nowrap;
+}
+
+.storymap-banner-cta svg {
+  color: #ffffff;
+  stroke: currentColor;
+  flex-shrink: 0;
 }
 
 .storymap-page-embed {

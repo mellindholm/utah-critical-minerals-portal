@@ -674,7 +674,7 @@ function StoryMapBanner() {
       />
       <div className="storymap-banner-copy">
         <span className="eyebrow light">Explore Utah's Mines</span>
-        <strong>Learn how these minerals are mined and how they power modern products</strong>
+        <strong>Learn how critical minerals are mined and how they power modern products</strong>
       </div>
       <span className="storymap-banner-cta">
         Open StoryMap <ExternalLink size={16} />
