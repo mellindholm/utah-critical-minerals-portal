@@ -8,6 +8,7 @@ import {
   ChevronRight,
   CircleDot,
   Compass,
+  ExternalLink,
   FlaskConical,
   Gem,
   Layers3,
@@ -27,6 +28,7 @@ import mineralsData from "../data/minerals_v2.json";
 import dnrLogo from "../assets/utah-dnr-logo.png";
 import webmapScreenshot from "../assets/webmap-screenshot.png";
 import utahLandscape from "../assets/pexels-matt-arellano-1239978561-23022549.jpg";
+import haulTruck from "../assets/haul-truck.png";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -36,6 +38,8 @@ const navItems = [
   { label: "Permitting", to: "/permitting" },
   { label: "Business", to: "/business" },
   { label: "Workforce", to: "/workforce" },
+  { label: "Tour Mines", to: "/storymap" },
+  { label: "Latest News", to: "/news", highlight: true },
 ];
 
 const minerals = [
@@ -152,8 +156,17 @@ function SiteHeader() {
                 to={item.to}
                 end={item.to === "/"}
                 onClick={() => setOpen(false)}
-                className={({ isActive }) => (isActive ? "active" : "")}
+                //   className={({ isActive }) => (isActive ? "active" : "")}
+                // >
+                //   {item.label}
+                // </NavLink>
+                className={({ isActive }) =>
+                  [isActive ? "active" : "", item.highlight ? "nav-highlight" : ""]
+                    .filter(Boolean)
+                    .join(" ")
+                }
               >
+                {item.highlight && <span className="nav-dot" aria-hidden="true" />}
                 {item.label}
               </NavLink>
             ))}
@@ -646,17 +659,44 @@ function UtahMapGraphic({
     </svg>
   );
 }
+function StoryMapBanner() {
+  return (
+    <Link
+      to="/storymap"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="storymap-banner"
+    >
+      <img
+        src={haulTruck}
+        alt="Ore haul truck operating in a Utah critical minerals mine"
+        className="storymap-banner-img"
+      />
+      <div className="storymap-banner-copy">
+        <span className="eyebrow light">Field Guide StoryMap</span>
+        <strong>Explore Utah&apos;s Major Critical Mineral Mines</strong>
+        <small>See mine photography, geology, and how these minerals power modern products</small>
+      </div>
+      <span className="storymap-banner-cta">
+        Open StoryMap <ExternalLink size={16} />
+      </span>
+    </Link>
+  );
+}
 
+function StoryMapPage() {
+  return (
+    <div className="storymap-page-embed">
+      <iframe
+        title="Utah Critical Minerals Mines StoryMap"
+        src="https://storymaps.arcgis.com/stories/2906f42c54e3495c89f7968590ea0852"
+        allowFullScreen
+      />
+    </div>
+  );
+}
 function MapPage() {
-  const [activeLayers, setActiveLayers] = useState(mapLayers.map((layer) => layer.id));
-  const [selected, setSelected] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
-
-  const toggle = (id: string) =>
-    setActiveLayers((current) =>
-      current.includes(id) ? current.filter((x) => x !== id) : [...current, id],
-    );
-
   const embedRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -664,8 +704,8 @@ function MapPage() {
       setIsFullScreen(Boolean(document.fullscreenElement));
     };
 
-    document.addEventListener('fullscreenchange', onFullScreenChange);
-    return () => document.removeEventListener('fullscreenchange', onFullScreenChange);
+    document.addEventListener("fullscreenchange", onFullScreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullScreenChange);
   }, []);
 
   const handleFullScreen = () => {
@@ -680,10 +720,30 @@ function MapPage() {
 
   return (
     <div className="map-page">
+      <Link
+        to="/storymap"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="storymap-banner"
+      >
+        <img
+          src={haulTruck}
+          alt="Ore haul truck operating in a Utah critical minerals mine"
+          className="storymap-banner-img"
+        />
+        <div className="storymap-banner-copy">
+          <span className="eyebrow light">Field Guide</span>
+          <strong>Explore Utah Mines</strong>
+          <small>Learn how critical minerals are mined and how they power modern products</small>
+        </div>
+        <span className="storymap-banner-cta">
+          Open StoryMap <ExternalLink size={16} />
+        </span>
+      </Link>
       <div className="map-toolbar">
         <div className="map-toolbar-inner">
           <div>
-            <span className="eyebrow">Explore Utah's potential</span>
+            <span className="eyebrow">Explore Utah&apos;s potential</span>
             <h1>Utah Critical Minerals Atlas</h1>
           </div>
           <div className="map-tools">
@@ -693,6 +753,7 @@ function MapPage() {
           </div>
         </div>
       </div>
+
 
 
       <div ref={embedRef} className="experience-builder-embed">
@@ -987,7 +1048,7 @@ function MineralsPage() {
           </div>
         </div>
       </section>
-
+      <StoryMapBanner />
       <section className="section mineral-library">
         <div className="shell">
           <PeriodicTable />
@@ -1112,7 +1173,195 @@ function NotFound() {
     </div>
   );
 }
+const utahNews = [
+  {
+    date: "December 17, 2026",
+    category: "Lithium · Great Salt Lake",
+    title: "Utah Signs First Direct Lithium Extraction (DLE) Royalty Agreement",
+    source: "MINING.COM / Utah FFSL",
+    summary:
+      "The Utah Division of Forestry, Fire and State Lands executed its first non-evaporative DLE royalty agreement with Lilac Solutions subsidiary Waterleaf Resources for Project Elk, targeting 5,000 tonnes/year of battery-grade lithium carbonate by 2028 (scaling to 20,000 tonnes/year) with royalties dedicated to Great Salt Lake preservation.",
+    url: "https://www.mining.com/utah-backs-great-salt-lake-lithium-project-that-could-double-us-output/",
+  },
+  {
+    date: "December 17, 2026",
+    category: "Workforce · University of Utah",
+    title: "University of Utah Awarded $5M DOE PROSPECT Workforce Prize",
+    source: "@theU (University of Utah)",
+    summary:
+      "Building on a $1M planning prize, the U of U won a $5M DOE PROSPECT Implementation Prize to connect trade schools, community colleges, universities, national labs, and industry in a statewide critical minerals training pipeline.",
+    url: "https://attheu.utah.edu/facultystaff/u-selected-for-prospect-prize-to-strengthen-critical-minerals-workforce/",
+  },
+  {
+    date: "December 15, 2026",
+    category: "Uranium & Recycling · San Juan County",
+    title: "DISA Raises Over $150M for Utah Critical Mineral Recycling Facility",
+    source: "World Nuclear News",
+    summary:
+      "DISA Uranium upsized its private placement past $150M to build a Critical Mineral Recycling Facility at the Lisbon Valley Mill site in San Juan County alongside a state MOU to recover uranium from legacy mine waste.",
+    url: "https://world-nuclear-news.org/articles/disa-raises-capital-for-new-us-uranium-processing-facility",
+  },
+  {
+    date: "December 2026",
+    category: "Copper & Byproducts · Salt Lake County",
+    title: "Rio Tinto Commits $2.9B to Extend Kennecott Operations Through 2041",
+    source: "PoliticIt",
+    summary:
+      "Rio Tinto committed $2.9B over nine years to its Apex project at the Bingham Canyon Kennecott mine, extending Utah copper and critical mineral byproduct production until at least 2041.",
+    url: "https://politicit.com/kennecott-mine-receives-2-9-billion-to-operate-until-at-least-2041/",
+  },
+  {
+    date: "September 10, 2026",
+    category: "Lithium · Emery County",
+    title: "A1 Lithium Announces $714M Green River Plant With State Tax Incentive",
+    source: "Utah GOED",
+    summary:
+      "Utah GOED awarded a post-performance REDTIF tax incentive for A1 Lithium's planned $714M+ Paradox Basin lithium carbonate facility in Green River, projected to create 138 high-paying jobs.",
+    url: "https://business.utah.gov/tax-credits/a1-lithium-inc-announces-major-investment-in-emery-county/",
+  },
+  {
+    date: "September 9, 2026",
+    category: "Copper & Minerals · Beaver County",
+    title: "USDA Awards $25M Loan Guarantee to Milford Mining Company Utah",
+    source: "USDA Rural Development",
+    summary:
+      "USDA Rural Development announced a $25M Business and Industry Guaranteed Loan to expand copper mining and critical mineral processing in Milford, expected to support roughly 100 rural Utah jobs.",
+    url: "https://www.rd.usda.gov/newsroom/news-release/usda-invests-25m-milford-mining-company-utah-advance-minerals-production-rural-utah",
+  },
+  {
+    date: "July 29, 2026",
+    category: "Rare Earths · San Juan County",
+    title: "Energy Fuels Begins Construction on Heavy Rare Earth Plant at White Mesa Mill",
+    source: "Energy Fuels",
+    summary:
+      "Construction began on a ~$104M commercial-scale heavy rare earth (dysprosium and terbium) separation circuit at the White Mesa Mill near Blanding, enabling simultaneous uranium and rare earth oxide production.",
+    url: "https://investors.energyfuels.com/2026-07-29-Commercial-Scale-Heavy-Rare-Earth-Plant-Now-Under-Construction-in-Utah",
+  },
+  {
+    date: "May 19, 2026",
+    category: "R&D · Salt Lake City",
+    title: "University of Utah & DARPA Launch SMART Critical Minerals Testbed",
+    source: "@theU (University of Utah)",
+    summary:
+      "The Strategic Materials Accelerator & Research Testbed (SMART) gives innovators campus benchmarking infrastructure to scale biotechnology-enabled rare earth extraction and refining technologies.",
+    url: "https://attheu.utah.edu/facultystaff/u-to-launch-groundbreaking-darpa-backed-critical-minerals-testbed/",
+  },
+];
 
+const nationalNews = [
+  {
+    date: "December 17, 2026",
+    category: "Federal Workforce",
+    title: "DOE Awards $70M Across 16 Universities Under PROSPECT Initiative",
+    source: "U.S. Department of Energy",
+    summary:
+      "Part of DOE's $100M PROSPECT commitment to address an estimated 6,000-mining-engineer shortfall over the next decade and rebuild domestic extraction, processing, and recycling talent.",
+    url: "https://www.energy.gov/articles/energy-department-awards-70-million-rebuild-americas-critical-minerals-workforce",
+  },
+  {
+    date: "August 20, 2026",
+    category: "Supply Chain Processing",
+    title: "DOE Announces $500M for Seven U.S. Critical Mineral & Battery Projects",
+    source: "U.S. Department of Energy",
+    summary:
+      "DOE's Office of Critical Minerals and Energy Innovation selected seven domestic projects to expand critical mineral processing, battery manufacturing, and recycling capacity.",
+    url: "https://www.energy.gov/articles/energy-department-announces-500-million-secure-americas-critical-mineral-and-battery",
+  },
+  {
+    date: "August 18, 2026",
+    category: "Byproduct Recovery",
+    title: "DOE Announces $162M for Critical Minerals Recovery from Industrial Sources",
+    source: "U.S. Department of Energy",
+    summary:
+      "Nine bench- and pilot-scale projects were selected to recover scandium, copper, antimony, and rare earth byproducts from domestic industrial feedstocks.",
+    url: "https://www.energy.gov/cmei/articles/does-office-critical-minerals-and-energy-innovation-announces-162-million-accelerate",
+  },
+  {
+    date: "February 2026",
+    category: "Strategic Reserve & Financing",
+    title: "2026 Critical Minerals Ministerial Highlights $10B Project Vault Reserve",
+    source: "U.S. Department of State",
+    summary:
+      "Federal officials outlined the $10B Project Vault strategic critical minerals reserve alongside multi-billion-dollar DOE Loan Programs Office financing for domestic lithium, graphite, and potash projects.",
+    url: "https://www.state.gov/releases/office-of-the-spokesman/2026/02/2026-critical-minerals-ministerial",
+  },
+  {
+    date: "2026 Session",
+    category: "Utah State Policy",
+    title: "Utah Legislature Passes S.C.R. 9 Backing Proposed MINES Center",
+    source: "Utah Legislature",
+    summary:
+      "Concurrent Resolution 9 highlights that Utah hosts 50 of the 60 USGS critical minerals, endorses the proposed MINES commercialization center, and urges federal block grants and national lab designation.",
+    url: "https://le.utah.gov/~2026/bills/static/SCR009.html",
+  },
+];
+
+function LatestNewsPage() {
+  return (
+    <>
+      <section className="page-hero">
+        <div className="shell">
+          <div>
+            <span className="eyebrow">Updated December 2026</span>
+            <h1>Latest News &amp; Investments</h1>
+            <p>
+              Recent Utah project announcements, processing expansions, workforce grants, and
+              national critical minerals policy developments.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <div className="news-section-head">
+            <span className="eyebrow">In Utah</span>
+            <h2>Utah Investments &amp; Project Milestones</h2>
+          </div>
+          <div className="news-grid">
+            {utahNews.map((item) => (
+              <article className="news-card" key={item.title}>
+                <div className="news-meta">
+                  <span className="news-category">{item.category}</span>
+                  <span className="news-date">{item.date}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-link">
+                  {item.source} <ExternalLink size={15} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section news-national-band">
+        <div className="shell">
+          <div className="news-section-head">
+            <span className="eyebrow">National &amp; Policy</span>
+            <h2>Federal Funding, Strategic Reserves &amp; State Legislation</h2>
+          </div>
+          <div className="news-grid">
+            {nationalNews.map((item) => (
+              <article className="news-card" key={item.title}>
+                <div className="news-meta">
+                  <span className="news-category">{item.category}</span>
+                  <span className="news-date">{item.date}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-link">
+                  {item.source} <ExternalLink size={15} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -1123,9 +1372,11 @@ export const router = createBrowserRouter([
       { path: "permitting", element: <ResourcePage type="permitting" /> },
       { path: "business", element: <ResourcePage type="business" /> },
       { path: "workforce", element: <ResourcePage type="workforce" /> },
+      { path: "storymap", Component: StoryMapPage },
       { path: "research", element: <ResourcePage type="research" /> },
       { path: "minerals", Component: MineralsPage },
       { path: "minerals/:symbol", Component: MineralDetailPage },
+      { path: "news", Component: LatestNewsPage },
       { path: "*", Component: NotFound },
     ],
   },
