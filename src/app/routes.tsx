@@ -1159,137 +1159,139 @@ function MineralDetailPage() {
   );
 }
 
-function NotFound() {
-  return (
-    <div className="not-found">
-      <Mountain size={50} />
-      <h1>That trail ends here.</h1>
-      <p>We couldn't find the page you're looking for.</p>
-      <Link to="/" className="primary-button">
-        Return home
-      </Link>
-    </div>
-  );
-}
-const utahNews = [
+
+const investmentNews = [
   {
-    date: "December 17, 2026",
-    category: "Lithium · Great Salt Lake",
-    title: "Utah Signs First Direct Lithium Extraction (DLE) Royalty Agreement",
-    source: "MINING.COM / Utah FFSL",
-    summary:
-      "The Utah Division of Forestry, Fire and State Lands executed its first non-evaporative DLE royalty agreement with Lilac Solutions subsidiary Waterleaf Resources for Project Elk, targeting 5,000 tonnes/year of battery-grade lithium carbonate by 2028 (scaling to 20,000 tonnes/year) with royalties dedicated to Great Salt Lake preservation.",
-    url: "https://www.mining.com/utah-backs-great-salt-lake-lithium-project-that-could-double-us-output/",
-  },
-  {
-    date: "December 17, 2026",
-    category: "Workforce · University of Utah",
-    title: "University of Utah Awarded $5M DOE PROSPECT Workforce Prize",
-    source: "@theU (University of Utah)",
-    summary:
-      "Building on a $1M planning prize, the U of U won a $5M DOE PROSPECT Implementation Prize to connect trade schools, community colleges, universities, national labs, and industry in a statewide critical minerals training pipeline.",
-    url: "https://attheu.utah.edu/facultystaff/u-selected-for-prospect-prize-to-strengthen-critical-minerals-workforce/",
-  },
-  {
-    date: "December 15, 2026",
-    category: "Uranium & Recycling · San Juan County",
-    title: "DISA Raises Over $150M for Utah Critical Mineral Recycling Facility",
-    source: "World Nuclear News",
-    summary:
-      "DISA Uranium upsized its private placement past $150M to build a Critical Mineral Recycling Facility at the Lisbon Valley Mill site in San Juan County alongside a state MOU to recover uranium from legacy mine waste.",
-    url: "https://world-nuclear-news.org/articles/disa-raises-capital-for-new-us-uranium-processing-facility",
-  },
-  {
+    scope: "Utah · Salt Lake County",
     date: "December 2026",
-    category: "Copper & Byproducts · Salt Lake County",
     title: "Rio Tinto Commits $2.9B to Extend Kennecott Operations Through 2041",
-    source: "PoliticIt",
     summary:
-      "Rio Tinto committed $2.9B over nine years to its Apex project at the Bingham Canyon Kennecott mine, extending Utah copper and critical mineral byproduct production until at least 2041.",
+      "Rio Tinto committed $2.9B over nine years to its Apex project at Bingham Canyon, extending Utah copper and critical mineral byproduct production until at least 2041.",
+    source: "PoliticIt",
     url: "https://politicit.com/kennecott-mine-receives-2-9-billion-to-operate-until-at-least-2041/",
   },
   {
-    date: "September 10, 2026",
-    category: "Lithium · Emery County",
-    title: "A1 Lithium Announces $714M Green River Plant With State Tax Incentive",
-    source: "Utah GOED",
+    scope: "Utah · Great Salt Lake",
+    date: "December 17, 2026",
+    title: "Utah Signs First Direct Lithium Extraction (DLE) Royalty Agreement",
     summary:
-      "Utah GOED awarded a post-performance REDTIF tax incentive for A1 Lithium's planned $714M+ Paradox Basin lithium carbonate facility in Green River, projected to create 138 high-paying jobs.",
+      "Utah FFSL executed its first non-evaporative DLE royalty agreement with Lilac Solutions subsidiary Waterleaf Resources for Project Elk, targeting 5,000 tonnes/year of lithium carbonate by 2028.",
+    source: "MINING.COM",
+    url: "https://www.mining.com/utah-backs-great-salt-lake-lithium-project-that-could-double-us-output/",
+  },
+  {
+    scope: "Utah · San Juan County",
+    date: "December 15, 2026",
+    title: "DISA Raises Over $150M for Utah Critical Mineral Recycling Facility",
+    summary:
+      "DISA Uranium upsized its private placement past $150M to build a Critical Mineral Recycling Facility at the Lisbon Valley Mill site alongside a state MOU to recover uranium from legacy mine waste.",
+    source: "World Nuclear News",
+    url: "https://world-nuclear-news.org/articles/disa-raises-capital-for-new-us-uranium-processing-facility",
+  },
+  {
+    scope: "Utah · Emery County",
+    date: "September 10, 2026",
+    title: "A1 Lithium Announces $714M Green River Plant With State Tax Incentive",
+    summary:
+      "Utah GOED awarded a post-performance REDTIF tax incentive for A1 Lithium's planned $714M+ Paradox Basin lithium carbonate facility in Green River, projected to add 138 jobs.",
+    source: "Utah GOED",
     url: "https://business.utah.gov/tax-credits/a1-lithium-inc-announces-major-investment-in-emery-county/",
   },
   {
-    date: "September 9, 2026",
-    category: "Copper & Minerals · Beaver County",
-    title: "USDA Awards $25M Loan Guarantee to Milford Mining Company Utah",
-    source: "USDA Rural Development",
-    summary:
-      "USDA Rural Development announced a $25M Business and Industry Guaranteed Loan to expand copper mining and critical mineral processing in Milford, expected to support roughly 100 rural Utah jobs.",
-    url: "https://www.rd.usda.gov/newsroom/news-release/usda-invests-25m-milford-mining-company-utah-advance-minerals-production-rural-utah",
-  },
-  {
+    scope: "Utah · San Juan County",
     date: "July 29, 2026",
-    category: "Rare Earths · San Juan County",
     title: "Energy Fuels Begins Construction on Heavy Rare Earth Plant at White Mesa Mill",
-    source: "Energy Fuels",
     summary:
-      "Construction began on a ~$104M commercial-scale heavy rare earth (dysprosium and terbium) separation circuit at the White Mesa Mill near Blanding, enabling simultaneous uranium and rare earth oxide production.",
+      "Construction began on a ~$104M commercial-scale heavy rare earth (dysprosium and terbium) separation circuit near Blanding for simultaneous uranium and rare earth oxide production.",
+    source: "Energy Fuels",
     url: "https://investors.energyfuels.com/2026-07-29-Commercial-Scale-Heavy-Rare-Earth-Plant-Now-Under-Construction-in-Utah",
   },
   {
-    date: "May 19, 2026",
-    category: "R&D · Salt Lake City",
-    title: "University of Utah & DARPA Launch SMART Critical Minerals Testbed",
-    source: "@theU (University of Utah)",
+    scope: "Utah · Beaver County",
+    date: "September 9, 2026",
+    title: "USDA Awards $25M Loan Guarantee to Milford Mining Company Utah",
     summary:
-      "The Strategic Materials Accelerator & Research Testbed (SMART) gives innovators campus benchmarking infrastructure to scale biotechnology-enabled rare earth extraction and refining technologies.",
-    url: "https://attheu.utah.edu/facultystaff/u-to-launch-groundbreaking-darpa-backed-critical-minerals-testbed/",
+      "USDA Rural Development awarded a $25M Business and Industry Guaranteed Loan to expand copper mining and critical mineral processing in Milford.",
+    source: "USDA Rural Development",
+    url: "https://www.rd.usda.gov/newsroom/news-release/usda-invests-25m-milford-mining-company-utah-advance-minerals-production-rural-utah",
+  },
+  {
+    scope: "Utah · University of Utah",
+    date: "Dec & May 2026",
+    title: "U of U Wins $5M DOE PROSPECT Workforce Prize & Launches DARPA Testbed",
+    summary:
+      "The University of Utah won a $5M DOE PROSPECT Implementation Prize to build a statewide minerals workforce pipeline and partnered with DARPA to launch the SMART extraction testbed.",
+    source: "@theU (University of Utah)",
+    url: "https://attheu.utah.edu/facultystaff/u-selected-for-prospect-prize-to-strengthen-critical-minerals-workforce/",
+  },
+  {
+    scope: "National · Federal Funding",
+    date: "2026",
+    title: "DOE Commits $732M+ in Supply Chain, Byproduct & Workforce Awards; $10B Reserve",
+    summary:
+      "DOE announced $500M for domestic battery/mineral processing, $162M for industrial byproduct recovery, and $70M for university workforce training, alongside the $10B Project Vault strategic reserve.",
+    source: "U.S. Department of Energy",
+    url: "https://www.energy.gov/articles/energy-department-announces-500-million-secure-americas-critical-mineral-and-battery",
   },
 ];
 
-const nationalNews = [
+const federalFeaturedAct = {
+  badge: "Enacted Law · Signed December 3, 2026",
+  title: "Bipartisan American Affordability and Jobs Act of 2026 (BAAJA, H.R. 2347)",
+  summary:
+    "Co-authored by Utah Sen. Mike Lee, BAAJA is the most sweeping federal permitting reform in decades—setting binding agency decision clocks, narrowing NEPA litigation, protecting issued permits, and resolving hardrock mill-site limits on federal land.",
+  highlights: [
+    "45 / 90 / 120-day post-EIS decision deadlines (and 1-year cap when no environmental review is required)",
+    "150-day litigation filing window with remand without vacatur",
+    "10-year NPDES / Clean Water Act Section 404 permits",
+    "Statutory Rosemont fix allowing necessary hardrock mill sites + Abandoned Hardrock Mine Fund",
+  ],
+  source: "Snell & Wilmer Mining Analysis",
+  url: "https://www.swlaw.com/publication/congress-sends-sweeping-permitting-reform-to-the-president-what-the-bipartisan-american-affordability-and-jobs-act-of-2026-means-for-the-mining-industry/",
+};
+
+const federalBills = [
   {
-    date: "December 17, 2026",
-    category: "Federal Workforce",
-    title: "DOE Awards $70M Across 16 Universities Under PROSPECT Initiative",
-    source: "U.S. Department of Energy",
+    status: "Passed House · Sep 2, 2026",
+    title: "Protecting Domestic Mining Act (H.R. 1501)",
     summary:
-      "Part of DOE's $100M PROSPECT commitment to address an estimated 6,000-mining-engineer shortfall over the next decade and rebuild domestic extraction, processing, and recycling talent.",
-    url: "https://www.energy.gov/articles/energy-department-awards-70-million-rebuild-americas-critical-minerals-workforce",
+      "Codifies domestic mining and mineral processing infrastructure as covered projects under the federal FAST-41 permitting dashboard.",
+    source: "House Natural Resources Committee",
+    url: "https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=419016",
   },
   {
-    date: "August 20, 2026",
-    category: "Supply Chain Processing",
-    title: "DOE Announces $500M for Seven U.S. Critical Mineral & Battery Projects",
-    source: "U.S. Department of Energy",
+    status: "Passed House · Mar 3, 2026",
+    title: "Critical Mineral Consistency Act (H.R. 755 / S. 714)",
     summary:
-      "DOE's Office of Critical Minerals and Energy Innovation selected seven domestic projects to expand critical mineral processing, battery manufacturing, and recycling capacity.",
-    url: "https://www.energy.gov/articles/energy-department-announces-500-million-secure-americas-critical-mineral-and-battery",
+      "Aligns DOE's Critical Materials List with USGS's Critical Minerals List—extending federal tax credit and financing eligibility to copper and other key commodities.",
+    source: "Office of Rep. Susie Lee",
+    url: "https://susielee.house.gov/media/press-releases/passed-unanimously-congresswoman-lees-bipartisan-bill-strengthen-domestic",
   },
   {
-    date: "August 18, 2026",
-    category: "Byproduct Recovery",
-    title: "DOE Announces $162M for Critical Minerals Recovery from Industrial Sources",
-    source: "U.S. Department of Energy",
+    status: "Passed House · Nov 18, 2026",
+    title: "Earth MRI Reauthorization Act (H.R. 9640)",
     summary:
-      "Nine bench- and pilot-scale projects were selected to recover scandium, copper, antimony, and rare earth byproducts from domestic industrial feedstocks.",
-    url: "https://www.energy.gov/cmei/articles/does-office-critical-minerals-and-energy-innovation-announces-162-million-accelerate",
+      "Reauthorizes the USGS Earth Mapping Resources Initiative (Earth MRI) through 2031 to expand airborne geophysical and geologic mapping.",
+    source: "House Natural Resources Committee",
+    url: "https://naturalresources.house.gov/news/documentsingle.aspx?DocumentID=419138",
+  },
+];
+
+const stateLegislation = [
+  {
+    status: "Enacted Law · Effective May 6, 2026",
+    title: "S.B. 254 — Extracted Natural Resources Amendments",
+    summary:
+      "Directs DEQ and DOGM to prioritize and issue critical minerals permits in parallel rather than sequentially, establishes the Critical Minerals Council and Critical Minerals Zones, creates the Critical Minerals Development Account, funds the Critical Minerals Atlas, and updates exploration tax credits.",
+    source: "Utah Legislature (S.B. 254)",
+    url: "https://le.utah.gov/~2026/bills/static/SB0254.html",
   },
   {
-    date: "February 2026",
-    category: "Strategic Reserve & Financing",
-    title: "2026 Critical Minerals Ministerial Highlights $10B Project Vault Reserve",
-    source: "U.S. Department of State",
+    status: "2026 Concurrent Resolution",
+    title: "S.C.R. 9 — Critical Minerals Development & Funding",
     summary:
-      "Federal officials outlined the $10B Project Vault strategic critical minerals reserve alongside multi-billion-dollar DOE Loan Programs Office financing for domestic lithium, graphite, and potash projects.",
-    url: "https://www.state.gov/releases/office-of-the-spokesman/2026/02/2026-critical-minerals-ministerial",
-  },
-  {
-    date: "2026 Session",
-    category: "Utah State Policy",
-    title: "Utah Legislature Passes S.C.R. 9 Backing Proposed MINES Center",
-    source: "Utah Legislature",
-    summary:
-      "Concurrent Resolution 9 highlights that Utah hosts 50 of the 60 USGS critical minerals, endorses the proposed MINES commercialization center, and urges federal block grants and national lab designation.",
+      "Highlights that Utah hosts 50 of the 60 USGS critical minerals, endorses the proposed MINES commercialization and workforce center, and urges federal block grants and a critical minerals national lab designation in Utah.",
+    source: "Utah Legislature (S.C.R. 9)",
     url: "https://le.utah.gov/~2026/bills/static/SCR009.html",
   },
 ];
@@ -1301,27 +1303,64 @@ function LatestNewsPage() {
         <div className="shell">
           <div>
             <span className="eyebrow">Updated December 2026</span>
-            <h1>Latest News &amp; Investments</h1>
+            <h1>Latest News</h1>
             <p>
-              Recent Utah project announcements, processing expansions, workforce grants, and
-              national critical minerals policy developments.
+              Federal permitting reform legislation, Utah state policy milestones, and recent
+              critical minerals investments.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section news-federal-band">
         <div className="shell">
           <div className="news-section-head">
-            <span className="eyebrow">In Utah</span>
-            <h2>Utah Investments &amp; Project Milestones</h2>
+            <span className="eyebrow">Congress &amp; Permitting Reform</span>
+            <h2>Federal Legislation</h2>
+          </div>
+
+          <article className="federal-spotlight">
+            <span className="federal-badge">{federalFeaturedAct.badge}</span>
+            <h3>{federalFeaturedAct.title}</h3>
+            <p>{federalFeaturedAct.summary}</p>
+            <ul className="federal-highlights">
+              {federalFeaturedAct.highlights.map((point) => (
+                <li key={point}>
+                  <Check size={16} /> {point}
+                </li>
+              ))}
+            </ul>
+            <a href={federalFeaturedAct.url} target="_blank" rel="noopener noreferrer">
+              {federalFeaturedAct.source} <ExternalLink size={15} />
+            </a>
+          </article>
+
+          <div className="federal-bills-grid">
+            {federalBills.map((bill) => (
+              <article className="legislation-col" key={bill.title}>
+                <span className="legislation-status">{bill.status}</span>
+                <h3>{bill.title}</h3>
+                <p>{bill.summary}</p>
+                <a href={bill.url} target="_blank" rel="noopener noreferrer">
+                  {bill.source} <ExternalLink size={14} />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section news-state-band">
+        <div className="shell">
+          <div className="news-section-head">
+            <span className="eyebrow">Utah Capitol</span>
+            <h2>State Legislation</h2>
           </div>
           <div className="news-grid">
-            {utahNews.map((item) => (
+            {stateLegislation.map((item) => (
               <article className="news-card" key={item.title}>
                 <div className="news-meta">
-                  <span className="news-category">{item.category}</span>
-                  <span className="news-date">{item.date}</span>
+                  <span className="news-category">{item.status}</span>
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
@@ -1334,17 +1373,17 @@ function LatestNewsPage() {
         </div>
       </section>
 
-      <section className="section news-national-band">
+      <section className="section">
         <div className="shell">
           <div className="news-section-head">
-            <span className="eyebrow">National &amp; Policy</span>
-            <h2>Federal Funding, Strategic Reserves &amp; State Legislation</h2>
+            <span className="eyebrow">Capital &amp; Projects</span>
+            <h2>Investment News</h2>
           </div>
           <div className="news-grid">
-            {nationalNews.map((item) => (
+            {investmentNews.map((item) => (
               <article className="news-card" key={item.title}>
                 <div className="news-meta">
-                  <span className="news-category">{item.category}</span>
+                  <span className="news-category">{item.scope}</span>
                   <span className="news-date">{item.date}</span>
                 </div>
                 <h3>{item.title}</h3>
@@ -1360,6 +1399,19 @@ function LatestNewsPage() {
     </>
   );
 }
+function NotFound() {
+  return (
+    <div className="not-found">
+      <Mountain size={50} />
+      <h1>That trail ends here.</h1>
+      <p>We couldn't find the page you're looking for.</p>
+      <Link to="/" className="primary-button">
+        Return home
+      </Link>
+    </div>
+  );
+}
+
 export const router = createBrowserRouter([
   {
     path: "/",
