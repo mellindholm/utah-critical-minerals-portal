@@ -34,11 +34,11 @@ const navItems = [
   { label: "Home", to: "/" },
   { label: "Explore the Atlas", to: "/map" },
   { label: "The Minerals", to: "/minerals" },
+  { label: "Tour Mines", to: "/storymap" },
   { label: "Geology & Research", to: "/research" },
   { label: "Permitting", to: "/permitting" },
   { label: "Business", to: "/business" },
   { label: "Workforce", to: "/workforce" },
-  { label: "Tour Mines", to: "/storymap" },
   { label: "Latest News", to: "/news", highlight: true },
 ];
 
@@ -396,7 +396,7 @@ function HomePage() {
           </div>
         </div>
       </section>
-
+      <StoryMapBanner />
       <section className="map-feature section">
         <div className="shell map-feature-grid">
           <div className="mini-map">
