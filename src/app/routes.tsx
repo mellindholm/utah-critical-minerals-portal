@@ -673,9 +673,8 @@ function StoryMapBanner() {
         className="storymap-banner-img"
       />
       <div className="storymap-banner-copy">
-        <span className="eyebrow light">Field Guide StoryMap</span>
-        <strong>Explore Utah&apos;s Major Critical Mineral Mines</strong>
-        <small>See mine photography, geology, and how these minerals power modern products</small>
+        <span className="eyebrow light">Explore Utah's Mines</span>
+        <strong>Learn how these minerals are mined and how they power modern products</strong>
       </div>
       <span className="storymap-banner-cta">
         Open StoryMap <ExternalLink size={16} />
@@ -732,9 +731,8 @@ function MapPage() {
           className="storymap-banner-img"
         />
         <div className="storymap-banner-copy">
-          <span className="eyebrow light">Field Guide</span>
-          <strong>Explore Utah Mines</strong>
-          <small>Learn how critical minerals are mined and how they power modern products</small>
+          <span className="eyebrow light">Explore Utah Mines</span>
+          <strong>Learn how critical minerals are mined and how they power modern products</strong>
         </div>
         <span className="storymap-banner-cta">
           Open StoryMap <ExternalLink size={16} />

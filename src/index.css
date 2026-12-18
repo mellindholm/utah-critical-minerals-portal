@@ -952,6 +952,10 @@ footer {
   background: #e9dfcd;
 }
 
+.mineral-library {
+  padding-top: 36px;
+}
+
 .library-tools {
   display: flex;
   justify-content: space-between;
@@ -1336,14 +1340,15 @@ footer {
   align-items: center;
   gap: 18px;
   padding: 10px 28px;
-  background: var(--forest);
-  color: #f2f5f3;
-  border-bottom: 1px solid #395047;
+  background: #f6f3ed;
+  color: var(--ink);
+  border-top: 1px solid #dfb089;
+  border-bottom: 1px solid #dfb089;
   transition: background 0.2s ease;
 }
 
 .storymap-banner:hover {
-  background: var(--pine);
+  background: #d48360;
 }
 
 .storymap-banner-img {
@@ -1360,17 +1365,20 @@ footer {
   gap: 2px;
 }
 
-.storymap-banner-copy .eyebrow {
+.storymap-banner-copy .eyebrow,
+.storymap-banner-copy .eyebrow.light {
   margin: 0;
+  color: #8c3b21;
 }
 
 .storymap-banner-copy strong {
   font-size: 15px;
   line-height: 1.25;
+  color: var(--forest);
 }
 
 .storymap-banner-copy small {
-  color: #c7d4cd;
+  color: #3f4d46;
   font-size: 12px;
   line-height: 1.35;
 }
@@ -1381,7 +1389,7 @@ footer {
   gap: 8px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--sand);
+  color: var(--forest);
   white-space: nowrap;
 }
 
