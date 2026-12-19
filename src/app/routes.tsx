@@ -48,9 +48,20 @@ const mineralPhotoModules = import.meta.glob(
   { eager: true, import: "default" }
 ) as Record<string, string>;
 
-function getMineralPhoto(filename?: string) {
-  if (!filename) return undefined;
-  return mineralPhotoModules[`../assets/minerals/${filename}`];
+function getMineralPhoto(filename?: string, fallbackName?: string) {
+  if (filename && mineralPhotoModules[`../assets/minerals/${filename}`]) {
+    return mineralPhotoModules[`../assets/minerals/${filename}`];
+  }
+
+  if (fallbackName) {
+    const slug = fallbackName.toLowerCase().replace(/\s+/g, "-");
+    for (const ext of ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"]) {
+      const match = mineralPhotoModules[`../assets/minerals/${slug}.${ext}`];
+      if (match) return match;
+    }
+  }
+
+  return undefined;
 }
 
 type Mineral = {
@@ -69,6 +80,26 @@ const minerals = [
   { symbol: "Li", name: "Lithium", use: "Energy storage", color: "#F5821F", image: "lithium-battery.jpg" },
   { symbol: "Re", name: "Rhenium", use: "Superalloys & jet engines", color: "#F5821F", image: "rhenium-jetengineturbine.jpg" },
 ];
+
+const mineralUses: Record<string, string> = {
+  B: "Glass, ceramics & agriculture",
+  "C*": "Steelmaking & industrial carbon",
+  "F*": "Steelmaking, aluminum & chemicals",
+  Mg: "Lightweight alloys & aerospace",
+  Al: "Aerospace, packaging & construction",
+  Si: "Semiconductors & solar cells",
+  "P*": "Fertilizers & food production",
+  Sc: "Aerospace alloys & fuel cells",
+  Ti: "Aerospace, medical & pigments",
+  V: "Grid-scale batteries & steel alloys",
+  Mn: "Steelmaking & EV battery cathodes",
+  Co: "EV batteries & superalloys",
+  Zn: "Galvanizing steel & brass alloys",
+  Ga: "Semiconductors & LEDs",
+  Ge: "Fiber optics & infrared optics",
+  As: "Semiconductors & wood preservatives",
+  // ...add the rest of your 50 symbols here
+};
 
 function UtahMark() {
   return (
@@ -1130,7 +1161,7 @@ function MineralsPage() {
             <div className="mineral-detail-grid">
               {mineralsData.elements.map((el, i) => {
                 const matched = minerals.find((m) => m.symbol === el.symbol);
-                const photo = getMineralPhoto(matched?.image);
+                const photo = getMineralPhoto(matched?.image, el.name);
                 const isLightText = el.statusTier === "mined_processed";
 
                 return (
@@ -1156,7 +1187,7 @@ function MineralsPage() {
                     </div>
                     <div className="mineral-index">{String(i + 1).padStart(2, "0")}</div>
                     <h2>{el.name}</h2>
-                    <p>{matched?.use ?? el.statusLabel}</p>
+                    <p>{matched?.use ?? mineralUses[el.symbol] ?? el.summary}</p>
                     <span className="mineral-tag">{el.statusLabel}</span>
                     <Link to={`/minerals/${encodeURIComponent(el.symbol)}`}>
                       Mineral profile <ArrowRight size={15} />
