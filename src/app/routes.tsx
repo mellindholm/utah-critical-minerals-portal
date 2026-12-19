@@ -663,8 +663,8 @@ function StoryMapBanner() {
   return (
     <Link
       to="/storymap"
-      target="_blank"
-      rel="noopener noreferrer"
+      // target="_blank"
+      // rel="noopener noreferrer"
       className="storymap-banner"
     >
       <img
