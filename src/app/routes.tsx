@@ -30,6 +30,7 @@ import webmapScreenshot from "../assets/webmap-screenshot.png";
 import utahLandscape from "../assets/pexels-matt-arellano-1239978561-23022549.jpg";
 import haulTruck from "../assets/haul-truck.png";
 
+
 const navItems = [
   { label: "Home", to: "/" },
   { label: "Explore the Atlas", to: "/map" },
@@ -42,13 +43,31 @@ const navItems = [
   { label: "Latest News", to: "/news", highlight: true },
 ];
 
+const mineralPhotoModules = import.meta.glob(
+  "../assets/minerals/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  { eager: true, import: "default" }
+) as Record<string, string>;
+
+function getMineralPhoto(filename?: string) {
+  if (!filename) return undefined;
+  return mineralPhotoModules[`../assets/minerals/${filename}`];
+}
+
+type Mineral = {
+  symbol: string;
+  name: string;
+  use: string;
+  color: string;
+  image?: string;
+};
+
 const minerals = [
-  { symbol: "Be", name: "Beryllium", use: "Aerospace & defense", color: "#A61C1C" },
-  { symbol: "Cu", name: "Copper", use: "Grid & electrification", color: "#A61C1C" },
-  { symbol: "U", name: "Uranium", use: "Nuclear energy", color: "#A61C1C" },
-  { symbol: "K*", name: "Potash", use: "Fertilizer & agriculture", color: "#A61C1C" },
-  { symbol: "Li", name: "Lithium", use: "Energy storage", color: "#F5821F" },
-  { symbol: "Re", name: "Rhenium", use: "Superalloys & jet engines", color: "#F5821F" },
+  { symbol: "Be", name: "Beryllium", use: "Aerospace & defense", color: "#A61C1C", image: "beryllium-jameswebbtelescope.jpg" },
+  { symbol: "Cu", name: "Copper", use: "Grid & electrification", color: "#A61C1C", image: "copper-wire.jpg" },
+  { symbol: "U", name: "Uranium", use: "Nuclear energy", color: "#A61C1C", image: "uranium-nuclearpower.jpg" },
+  { symbol: "K*", name: "Potash", use: "Fertilizer & agriculture", color: "#A61C1C", image: "potash-crop.jpg" },
+  { symbol: "Li", name: "Lithium", use: "Energy storage", color: "#F5821F", image: "lithium-battery.jpg" },
+  { symbol: "Re", name: "Rhenium", use: "Superalloys & jet engines", color: "#F5821F", image: "rhenium-jetengineturbine.jpg" },
 ];
 
 function UtahMark() {
@@ -494,18 +513,49 @@ function HomePage() {
             </Link>
           </div>
           <div className="mineral-grid">
-            {minerals.map((mineral) => (
-              <Link to={`/minerals/${encodeURIComponent(mineral.symbol)}`} className="mineral-card" key={mineral.name}>
-                <div className="mineral-symbol" style={{ background: mineral.color }}>
-                  {mineral.symbol}
-                </div>
-                <div>
-                  <h3>{mineral.name}</h3>
-                  <p>{mineral.use}</p>
-                </div>
-                <ChevronRight size={18} />
-              </Link>
-            ))}
+            {minerals.map((mineral) => {
+              const photo = getMineralPhoto(mineral.image);
+              const elementMatch = mineralsData.elements.find(
+                (el) => el.symbol === mineral.symbol
+              );
+              const isLightText = elementMatch?.statusTier === "mined_processed";
+
+              return (
+                <Link
+                  to={`/minerals/${encodeURIComponent(mineral.symbol)}`}
+                  className="mineral-card"
+                  key={mineral.name}
+                >
+                  <div className="mineral-card-media">
+                    {photo ? (
+                      <img
+                        src={photo}
+                        alt={`${mineral.name} mineral specimen`}
+                        className="mineral-card-photo"
+                      />
+                    ) : (
+                      <div
+                        className="mineral-symbol large"
+                        style={{
+                          backgroundColor: mineral.color,
+                          color: isLightText ? "#ffffff" : "#18241e",
+                        }}
+                      >
+                        {mineral.symbol}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mineral-card-body">
+                    <div>
+                      <h3>{mineral.name}</h3>
+                      <p>{mineral.use}</p>
+                    </div>
+                    <ChevronRight size={18} />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1078,26 +1128,42 @@ function MineralsPage() {
 
           {filteredMinerals.length > 0 ? (
             <div className="mineral-detail-grid">
-              {filteredMinerals.map((el, i) => (
-                <article key={el.symbol}>
-                  <div
-                    className="mineral-symbol large"
-                    style={{
-                      background: el.color,
-                      color: el.statusTier === "mined_processed" ? "#fff" : "#18241e",
-                    }}
-                  >
-                    {el.symbol}
-                  </div>
-                  <div className="mineral-index">{String(i + 1).padStart(2, "0")}</div>
-                  <h2>{el.name}</h2>
-                  <p>{el.summary}</p>
-                  <span className="mineral-tag">{el.statusLabel}</span>
-                  <Link to={`/minerals/${encodeURIComponent(el.symbol)}`}>
-                    Mineral profile <ArrowRight size={15} />
-                  </Link>
-                </article>
-              ))}
+              {mineralsData.elements.map((el, i) => {
+                const matched = minerals.find((m) => m.symbol === el.symbol);
+                const photo = getMineralPhoto(matched?.image);
+                const isLightText = el.statusTier === "mined_processed";
+
+                return (
+                  <article key={el.symbol}>
+                    <div className="mineral-card-media">
+                      {photo ? (
+                        <img
+                          src={photo}
+                          alt={`${el.name} mineral specimen`}
+                          className="mineral-card-photo"
+                        />
+                      ) : (
+                        <div
+                          className="mineral-symbol large"
+                          style={{
+                            backgroundColor: el.color,
+                            color: isLightText ? "#ffffff" : "#18241e",
+                          }}
+                        >
+                          {el.symbol}
+                        </div>
+                      )}
+                    </div>
+                    <div className="mineral-index">{String(i + 1).padStart(2, "0")}</div>
+                    <h2>{el.name}</h2>
+                    <p>{matched?.use ?? el.statusLabel}</p>
+                    <span className="mineral-tag">{el.statusLabel}</span>
+                    <Link to={`/minerals/${encodeURIComponent(el.symbol)}`}>
+                      Mineral profile <ArrowRight size={15} />
+                    </Link>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <p style={{ color: "#64726a", fontSize: "14px" }}>
