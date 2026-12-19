@@ -1269,7 +1269,7 @@ footer {
 
 .map-toolbar {
   height: 97px;
-  padding: 0 clamp(28px, 4vw, 64px);
+  padding: 0 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
