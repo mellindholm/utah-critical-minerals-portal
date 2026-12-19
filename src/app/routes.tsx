@@ -83,18 +83,18 @@ const minerals = [
 
 const mineralUses: Record<string, string> = {
   // Base, industrial & energy-transition commodities
-  B: "Geologic occurrences in Utah (see USGS Mineral Commodity Summaries)",
+  B: "Glass, ceramics, detergents, fertilizers & defense",
   "C*": "Metallurgical coal (past production) & graphite (no known potential)",
   "F*": "Hydrofluoric acid, aluminum, uranium, steel, glass & ceramics",
   Mg: "Lightweight aerospace/auto alloys & titanium production",
   Al: "Transportation, packaging, construction & electrical transmission",
-  Si: "Critical mineral occurrence in Utah (see USGS Mineral Commodity Summaries)",
+  Si: "Cast iron/steel ferrosilicon, aluminum alloys, silicones & semiconductors",
   "P*": "Ammonium phosphate fertilizers & animal feed supplements",
   Ti: "Paint pigments, aerospace components, turbines & medical uses",
   V: "High-strength steel alloys & grid-scale redox flow batteries",
   Mn: "Iron-ore refining & steel alloys",
   Co: "Jet engine superalloys, wear-resistant tools & EV batteries",
-  Zn: "Known Utah resource; host mineral for byproduct indium",
+  Zn: "Galvanized steel, brass & bronze, alloys, rubber & chemicals",
   Ga: "Semiconductors, telecom, defense, fiber optics & solar",
   Ge: "Semiconductors, fiber optics, defense & solar",
   As: "Solar cell semiconductors, telecom & infrared optics",
